@@ -437,6 +437,141 @@
   .step-list li { padding: 4px 0 4px 20px; position: relative; }
   .step-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
 
+  /* ===== BALANCE SHEET MAP ===== */
+  .bs-container {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .bs-container > h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .bs-container > p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .bs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .bs-col { display: flex; flex-direction: column; }
+  .bs-col-header {
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+  .bs-col:first-child { border-right: 1.5px solid var(--border); }
+  .bs-section {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: filter 0.15s;
+  }
+  .bs-section:last-child { border-bottom: none; flex: 1; }
+  .bs-section:hover { filter: brightness(0.96); }
+  .bs-section.active { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .bs-section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .bs-section-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .bs-section-items {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .bs-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+  .bs-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid;
+    cursor: pointer;
+  }
+  /* Section colors */
+  .bs-ca  { background: #eff6ff; }
+  .bs-ca  .bs-section-label { color: #3b82f6; }
+  .bs-ca  .bs-badge { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+  .bs-nca { background: #f0fdf4; }
+  .bs-nca .bs-section-label { color: #16a34a; }
+  .bs-nca .bs-badge { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .bs-cl  { background: #fff7ed; }
+  .bs-cl  .bs-section-label { color: #ea580c; }
+  .bs-cl  .bs-badge { background: #fed7aa; color: #9a3412; border-color: #fdba74; }
+  .bs-ncl { background: #fefce8; }
+  .bs-ncl .bs-section-label { color: #ca8a04; }
+  .bs-ncl .bs-badge { background: #fef9c3; color: #854d0e; border-color: #fde68a; }
+  .bs-eq  { background: #fdf4ff; }
+  .bs-eq  .bs-section-label { color: #9333ea; }
+  .bs-eq  .bs-badge { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+  /* Info panel */
+  .bs-info {
+    margin-top: 12px;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--text);
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+  .bs-info.show { display: block; }
+  .bs-info strong { color: var(--primary); }
+  .bs-info .bs-formula {
+    font-family: 'Courier New', monospace;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 0.82rem;
+    color: var(--primary);
+  }
+  .bs-equal-sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 6px 0;
+    background: #f3f4f6;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+    font-family: monospace;
+    letter-spacing: 0.1em;
+  }
+  @media (max-width: 700px) {
+    .bs-grid { grid-template-columns: 1fr; }
+    .bs-col:first-child { border-right: none; border-bottom: 1.5px solid var(--border); }
+  }
+
   /* Mobile menu button */
   #menu-btn {
     display: none;
@@ -609,6 +744,124 @@
       </div>
       <p>DuPont 분해는 이 네 가지 측면 중 수익성(순이익률) + 효율성(자산회전율) + 레버리지(자기자본승수)를 한 공식으로 묶어, ROE가 왜 높은지 원인을 파악하게 해줍니다.</p>
     </div>
+
+    <!-- Balance Sheet Map -->
+    <div class="bs-container">
+      <h3>🗺️ 대차대조표로 보는 개념 지도</h3>
+      <p>각 항목을 클릭하면 해당 항목과 관련된 기업금융 개념이 표시됩니다.</p>
+
+      <div class="bs-equal-sign">자산 (Assets) &nbsp;=&nbsp; 부채 (Liabilities) &nbsp;+&nbsp; 자기자본 (Equity)</div>
+
+      <div class="bs-grid">
+        <!-- 왼쪽: 자산 -->
+        <div class="bs-col">
+          <div class="bs-col-header">자산 (Assets)</div>
+
+          <div class="bs-section bs-ca" onclick="toggleBsInfo('ca')">
+            <div class="bs-section-label">유동자산 (Current Assets)</div>
+            <div class="bs-section-title">현금 · 매출채권 · 재고자산</div>
+            <div class="bs-section-items">1년 이내 현금화 가능한 자산</div>
+            <div class="bs-badges">
+              <span class="bs-badge">유동비율</span>
+              <span class="bs-badge">당좌비율</span>
+              <span class="bs-badge">순운전자본(NWC)</span>
+              <span class="bs-badge">재고자산회전일수</span>
+            </div>
+          </div>
+          <div class="bs-info" id="bs-info-ca">
+            <strong>유동자산 관련 개념</strong><br>
+            <div class="bs-formula">유동비율 = 유동자산 / 유동부채 → 단기 지급 능력</div>
+            <div class="bs-formula">당좌비율 = (유동자산 - 재고자산) / 유동부채 → 재고 제외 더 보수적</div>
+            <div class="bs-formula">순운전자본(NWC) = 유동자산 - 유동부채 → CFFA 계산에 사용</div>
+            💡 유동자산이 커야 단기 부채를 갚을 수 있습니다. 단, 너무 크면 자산을 비효율적으로 방치한다는 뜻이기도 합니다.
+          </div>
+
+          <div class="bs-section bs-nca" onclick="toggleBsInfo('nca')">
+            <div class="bs-section-label">비유동자산 (Non-current Assets)</div>
+            <div class="bs-section-title">유형자산 · 무형자산 · 투자자산</div>
+            <div class="bs-section-items">1년 초과 보유하는 장기 자산 (공장, 기계, 특허 등)</div>
+            <div class="bs-badges">
+              <span class="bs-badge">ROA</span>
+              <span class="bs-badge">총자산회전율</span>
+              <span class="bs-badge">감가상각(Dep.)</span>
+              <span class="bs-badge">순자본지출(NCS)</span>
+            </div>
+          </div>
+          <div class="bs-info" id="bs-info-nca">
+            <strong>비유동자산 관련 개념</strong><br>
+            <div class="bs-formula">총자산회전율 = 매출액 / 총자산 → 자산으로 얼마나 매출을 창출하는가</div>
+            <div class="bs-formula">ROA = 순이익 / 총자산 → 전체 자산의 수익성</div>
+            <div class="bs-formula">감가상각 = 유형자산을 사용기간에 걸쳐 비용 처리<br>→ OCF = EBIT + 감가상각 - 세금 (비현금비용이므로 다시 더함)</div>
+            💡 DuPont 분해에서 <strong>자산회전율(Asset Turnover)</strong>은 이 총자산을 기반으로 계산됩니다.
+          </div>
+        </div>
+
+        <!-- 오른쪽: 부채 + 자기자본 -->
+        <div class="bs-col">
+          <div class="bs-col-header">부채 & 자기자본</div>
+
+          <div class="bs-section bs-cl" onclick="toggleBsInfo('cl')">
+            <div class="bs-section-label">유동부채 (Current Liabilities)</div>
+            <div class="bs-section-title">단기차입금 · 매입채무 · 미지급금</div>
+            <div class="bs-section-items">1년 이내 갚아야 하는 단기 부채</div>
+            <div class="bs-badges">
+              <span class="bs-badge">유동비율</span>
+              <span class="bs-badge">당좌비율</span>
+              <span class="bs-badge">순운전자본(NWC)</span>
+            </div>
+          </div>
+          <div class="bs-info" id="bs-info-cl">
+            <strong>유동부채 관련 개념</strong><br>
+            <div class="bs-formula">유동비율 = 유동자산 / 유동부채 ≥ 2 → 건전</div>
+            <div class="bs-formula">NWC = 유동자산 - 유동부채<br>NWC 증가 = 현금 사용 → CFFA에서 차감</div>
+            💡 유동부채가 유동자산보다 크면(유동비율 &lt; 1) 단기 부도 위험이 있습니다.
+          </div>
+
+          <div class="bs-section bs-ncl" onclick="toggleBsInfo('ncl')">
+            <div class="bs-section-label">비유동부채 (Non-current Liabilities, D)</div>
+            <div class="bs-section-title">장기차입금 · 회사채 · 장기미지급금</div>
+            <div class="bs-section-items">1년 초과 만기의 장기 부채</div>
+            <div class="bs-badges">
+              <span class="bs-badge">이자보상비율(TIE)</span>
+              <span class="bs-badge">WACC</span>
+              <span class="bs-badge">부채비용(r_D)</span>
+              <span class="bs-badge">YTM</span>
+              <span class="bs-badge">대출상환(PMT)</span>
+            </div>
+          </div>
+          <div class="bs-info" id="bs-info-ncl">
+            <strong>비유동부채 관련 개념</strong><br>
+            <div class="bs-formula">이자보상비율(TIE) = EBIT / 이자비용 → 이자 지급 능력</div>
+            <div class="bs-formula">WACC의 부채 부분: (D/V) × r_D × (1 - T_c)<br>이자는 세전 공제 → 세후 비용 = r_D × (1 - 세율)</div>
+            <div class="bs-formula">채권 발행 시 YTM = 부채비용(r_D)의 시장 추정치</div>
+            💡 대출 상환 섹션의 원리금균등상환(PMT)은 이 장기부채를 어떻게 갚아나가는지의 계산입니다.
+          </div>
+
+          <div class="bs-section bs-eq" onclick="toggleBsInfo('eq')">
+            <div class="bs-section-label">자기자본 (Equity, E)</div>
+            <div class="bs-section-title">자본금 · 자본잉여금 · 이익잉여금</div>
+            <div class="bs-section-items">주주가 투자한 돈 + 기업이 벌어 쌓아온 이익</div>
+            <div class="bs-badges">
+              <span class="bs-badge">ROE</span>
+              <span class="bs-badge">EPS</span>
+              <span class="bs-badge">WACC</span>
+              <span class="bs-badge">자기자본비용(r_E)</span>
+              <span class="bs-badge">자기자본승수</span>
+              <span class="bs-badge">Gordon Model</span>
+              <span class="bs-badge">CAPM(β)</span>
+            </div>
+          </div>
+          <div class="bs-info" id="bs-info-eq">
+            <strong>자기자본 관련 개념</strong><br>
+            <div class="bs-formula">ROE = 순이익 / 자기자본 → 주주 관점 수익성<br>ROE = ROA × 자기자본승수 (DuPont)</div>
+            <div class="bs-formula">자기자본승수 = 총자산 / 자기자본 = 1 + 부채비율</div>
+            <div class="bs-formula">자기자본비용(r_E) = CAPM: r_f + β × 시장위험프리미엄<br>또는 Gordon: D₁/P₀ + g</div>
+            <div class="bs-formula">WACC의 자기자본 부분: (E/V) × r_E</div>
+            💡 주식 가치평가(Gordon Model)는 자기자본의 가치를 시장 주가로 추정하는 방법입니다.
+          </div>
+        </div>
+      </div>
+    </div><!-- /bs-container -->
 
     <div class="card">
       <h3>DuPont 분해 (ROE 분해)</h3>
@@ -1536,6 +1789,30 @@ document.querySelectorAll('.nav-link').forEach(link => {
     this.classList.add('active');
   });
 });
+
+// Balance sheet map toggle
+function toggleBsInfo(id) {
+  const panel = document.getElementById('bs-info-' + id);
+  const allPanels = document.querySelectorAll('.bs-info');
+  const allSections = document.querySelectorAll('.bs-section');
+  const clickedSection = panel.previousElementSibling;
+
+  // 이미 열려 있으면 닫기
+  if (panel.classList.contains('show')) {
+    panel.classList.remove('show');
+    clickedSection.classList.remove('active');
+    return;
+  }
+
+  // 다른 패널 모두 닫기
+  allPanels.forEach(p => p.classList.remove('show'));
+  allSections.forEach(s => s.classList.remove('active'));
+
+  // 선택 패널 열기
+  panel.classList.add('show');
+  clickedSection.classList.add('active');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
 // Sidebar toggle for mobile
 function toggleSidebar() {
