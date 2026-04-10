@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기업금융론 개념 정리 & 시험 대비</title>
+<style>
+  :root {
+    --primary: #1f2937;
+    --accent: #374151;
+    --accent2: #6b7280;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --formula-bg: #f9fafb;
+    --formula-border: #d1d5db;
+    --highlight: #f3f4f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  #sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: #ffffff;
+    color: var(--text);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s;
+  }
+  #sidebar h1 {
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 24px 20px 12px;
+    line-height: 1.5;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+  }
+  #sidebar h1 span { font-size: 0.75rem; color: var(--muted); display: block; font-weight: 400; margin-top: 2px; }
+  .nav-section { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .nav-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; padding: 8px 20px 4px; }
+  .nav-link {
+    display: block;
+    padding: 8px 20px 8px 28px;
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 0.88rem;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: #f3f4f6;
+    color: var(--primary);
+    border-left-color: var(--primary);
+  }
+
+  /* Main */
+  #main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 32px 40px;
+    max-width: 1100px;
+  }
+
+  /* Section headers */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .section-header .badge {
+    margin-left: auto;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+  .card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Formula box */
+  .formula {
+    background: var(--formula-bg);
+    border: 1px solid var(--formula-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--primary);
+    position: relative;
+  }
+  .formula .label {
+    position: absolute;
+    top: -10px; right: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.65rem;
+    padding: 1px 8px;
+    border-radius: 99px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+  }
+
+  /* Ratio grid */
+  .ratio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .ratio-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: box-shadow 0.15s;
+  }
+  .ratio-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .ratio-card .ratio-name { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 6px; }
+  .ratio-card .ratio-formula { font-family: monospace; font-size: 0.82rem; background: var(--formula-bg); padding: 6px 10px; border-radius: 6px; color: var(--primary); margin-bottom: 6px; }
+  .ratio-card .ratio-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* Practice problems */
+  .problem {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .problem .q-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .problem .q-text { font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px; }
+  .toggle-btn {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 600;
+  }
+  .toggle-btn:hover { background: var(--accent); color: white; }
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #166534;
+  }
+  .answer-box.show { display: block; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 12px 0; min-width: 400px; }
+  th { background: #e5e7eb; color: var(--primary); padding: 10px 14px; text-align: left; font-weight: 700; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #f9fafb; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    background: #e5e7eb;
+    color: #374151;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tag.exam { background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db; }
+  .tag.formula { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+
+  /* Calculator */
+  .calc-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .calc-box h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .calc-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .calc-field input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border 0.15s;
+  }
+  .calc-field input:focus { border-color: var(--accent); }
+  .calc-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .calc-btn:hover { background: #374151; }
+  .calc-result {
+    background: var(--highlight);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: none;
+  }
+  .calc-result.show { display: block; }
+
+  /* Tips */
+  .tip {
+    background: #f9fafb;
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .tip strong { display: block; margin-bottom: 4px; color: var(--primary); }
+
+  /* Compare table */
+  .compare-table th:first-child { width: 160px; }
+
+  /* Hero */
+  .hero {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    padding: 28px 32px;
+    color: var(--text);
+    margin-bottom: 36px;
+  }
+  .hero h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; color: var(--primary); }
+  .hero p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+  .hero-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-tag {
+    background: #f3f4f6;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* ===== FLASHCARD STYLES ===== */
+  .fc-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px;
+  }
+  .fc-cat-btn {
+    border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 99px; padding: 5px 14px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .fc-cat-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+  .fc-mode-btn {
+    border: 1.5px solid var(--border); background: none; color: var(--muted);
+    border-radius: 8px; padding: 5px 14px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; margin-left: auto;
+  }
+  .fc-mode-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .fc-stage {
+    perspective: 1000px; width: 100%; max-width: 520px; height: 220px;
+    margin: 0 auto 18px; cursor: pointer;
+  }
+  .fc-inner {
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.4,2,.6,1);
+    position: relative;
+  }
+  .fc-inner.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px 30px;
+    border: 2px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+  .fc-front { background: var(--primary); border-color: transparent; }
+  .fc-back  { background: white; transform: rotateY(180deg); }
+  .fc-face .fc-lang { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; opacity: 0.65; }
+  .fc-front .fc-lang { color: rgba(255,255,255,0.7); }
+  .fc-back  .fc-lang { color: var(--muted); }
+  .fc-face .fc-word { font-size: 1.6rem; font-weight: 800; text-align: center; line-height: 1.3; }
+  .fc-front .fc-word { color: white; }
+  .fc-back  .fc-word { color: var(--primary); }
+  .fc-face .fc-sub  { font-size: 0.82rem; margin-top: 8px; opacity: 0.7; text-align: center; }
+  .fc-front .fc-sub { color: rgba(255,255,255,0.75); }
+  .fc-back  .fc-sub { color: var(--muted); }
+  .fc-face .fc-hint { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 14px; }
+  .fc-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+  .fc-nav-btn {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 8px 22px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    color: var(--primary); transition: all 0.15s;
+  }
+  .fc-nav-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .fc-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .fc-counter { font-size: 0.85rem; font-weight: 600; color: var(--muted); min-width: 80px; text-align: center; }
+  .fc-status-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+  .fc-know-btn, .fc-skip-btn {
+    border: none; border-radius: 8px; padding: 7px 22px; font-size: 0.85rem;
+    font-weight: 700; cursor: pointer; transition: all 0.15s;
+  }
+  .fc-know-btn { background: #dcfce7; color: #15803d; }
+  .fc-know-btn:hover { background: #16a34a; color: white; }
+  .fc-skip-btn { background: #fee2e2; color: #b91c1c; }
+  .fc-skip-btn:hover { background: #dc2626; color: white; }
+  .fc-progress-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .fc-progress-bar { flex: 1; background: #e2e8f0; border-radius: 99px; height: 7px; }
+  .fc-progress-fill { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.4s; }
+  .fc-score { font-weight: 700; color: var(--green); }
+  .fc-table-wrap { overflow-x: auto; margin-top: 8px; }
+
+  /* ===== PRACTICE CALC STYLES ===== */
+  .prac-type-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .prac-type-btn {
+    border: 2px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 10px; padding: 8px 18px; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .prac-type-btn.active { border-color: var(--primary); background: var(--primary); color: white; }
+  .prac-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; margin-bottom: 16px;
+  }
+  .prac-problem-text {
+    background: #f9fafb; border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 18px;
+    font-size: 0.93rem; line-height: 1.75; color: var(--text);
+  }
+  .prac-problem-text strong { color: var(--primary); }
+  .prac-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .prac-field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .prac-field input {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 9px 12px; font-size: 0.9rem; outline: none; transition: border 0.15s;
+  }
+  .prac-field input:focus { border-color: var(--accent); }
+  .prac-field input.correct { border-color: var(--green); background: #f0fdf4; }
+  .prac-field input.wrong   { border-color: var(--red);   background: #fef2f2; }
+  .prac-btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .prac-check-btn {
+    background: var(--primary); color: white; border: none; border-radius: 8px;
+    padding: 10px 24px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: background 0.15s;
+  }
+  .prac-check-btn:hover { background: #374151; }
+  .prac-hint-btn {
+    background: none; border: 1.5px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 9px 18px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+  .prac-hint-btn:hover { background: #f3f4f6; color: var(--primary); }
+  .prac-new-btn {
+    background: none; border: 1.5px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 9px 18px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    margin-left: auto;
+  }
+  .prac-new-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .prac-feedback {
+    margin-top: 14px; border-radius: 10px; padding: 14px 18px;
+    font-size: 0.9rem; line-height: 1.75; display: none;
+  }
+  .prac-feedback.show { display: block; }
+  .prac-feedback.correct-fb { background: #f0fdf4; border: 1.5px solid #86efac; color: #14532d; }
+  .prac-feedback.wrong-fb   { background: #fef2f2; border: 1.5px solid #fca5a5; color: #7f1d1d; }
+  .prac-score-bar { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+  .prac-score-item { font-size: 0.85rem; font-weight: 700; }
+  .prac-score-item .num { font-size: 1.3rem; margin-right: 4px; }
+  .prac-score-item.correct-s .num { color: var(--green); }
+  .prac-score-item.wrong-s .num   { color: var(--red);   }
+  .prac-score-item.total-s .num   { color: var(--primary); }
+  .step-list { list-style: none; padding: 0; }
+  .step-list li { padding: 4px 0 4px 20px; position: relative; }
+  .step-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  /* Mobile menu button */
+  #menu-btn {
+    display: none;
+    position: fixed;
+    top: 12px; left: 12px;
+    z-index: 200;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 42px; height: 42px;
+    font-size: 1.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  #sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 99;
+  }
+  #sidebar-overlay.show { display: block; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    #menu-btn { display: flex; }
+    #sidebar { transform: translateX(-260px); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; padding: 20px; padding-top: 64px; }
+  }
+
+  /* Progress indicator */
+  .progress-bar {
+    background: #e2e8f0;
+    border-radius: 99px;
+    height: 6px;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.3s;
+  }
+  .freq-label { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+  /* Two column layout */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Concept intro card */
+  .concept-intro {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .concept-intro h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .concept-intro p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .concept-intro p:last-child { margin-bottom: 0; }
+  .concept-intro .analogy {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .concept-intro .analogy b { color: var(--primary); }
+  .concept-intro .analogy strong { display: block; font-weight: 700; margin-bottom: 8px; color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<!-- Mobile menu button & overlay -->
+<button id="menu-btn" onclick="toggleSidebar()" aria-label="메뉴 열기">☰</button>
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <h1>기업금융론 개념정리<span>명지대 경제학과 기출 기반</span></h1>
+  <div class="nav-section">
+    <div class="nav-section-title">핵심 개념</div>
+    <a class="nav-link" href="#ratios">재무비율 분석</a>
+    <a class="nav-link" href="#tvm">화폐의 시간가치</a>
+    <a class="nav-link" href="#bonds">채권 가치평가</a>
+    <a class="nav-link" href="#stocks">주식 가치평가</a>
+    <a class="nav-link" href="#risk">위험과 수익률</a>
+    <a class="nav-link" href="#wacc">자본비용 & WACC</a>
+    <a class="nav-link" href="#cashflow">현금흐름 분석</a>
+    <a class="nav-link" href="#loan">대출 상환</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">연습문제</div>
+    <a class="nav-link" href="#practice-ratios">재무비율 문제</a>
+    <a class="nav-link" href="#practice-tvm">TVM 문제</a>
+    <a class="nav-link" href="#practice-bonds">채권 문제</a>
+    <a class="nav-link" href="#practice-risk">위험&수익 문제</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">계산기</div>
+    <a class="nav-link" href="#calc-pv">현재가치 계산기</a>
+    <a class="nav-link" href="#calc-bond">채권가격 계산기</a>
+    <a class="nav-link" href="#calc-wacc">WACC 계산기</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">🃏 단어 암기</div>
+    <a class="nav-link" href="#flashcards">한영 플래시카드</a>
+    <a class="nav-link" href="#vocab-table">전체 단어 목록</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">🎯 실전 연습</div>
+    <a class="nav-link" href="#practice-calc">재무계산기 실전</a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main id="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h2>기업금융론 시험 대비 핵심 정리</h2>
+    <p>2015~2025년 기출문제 분석을 바탕으로 핵심 개념, 공식, 연습문제를 한 페이지에 정리했습니다.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">재무비율</span>
+      <span class="hero-tag">화폐의 시간가치</span>
+      <span class="hero-tag">채권 가치평가</span>
+      <span class="hero-tag">CAPM / SML</span>
+      <span class="hero-tag">WACC</span>
+      <span class="hero-tag">현금흐름</span>
+      <span class="hero-tag">대출 상환</span>
+    </div>
+  </div>
+
+  <!-- ===== 1. 재무비율 ===== -->
+  <section class="section" id="ratios">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <h2>재무비율 분석 (Financial Ratios)</h2>
+      <span class="badge">매 시험 출제</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 재무비율이란? — 처음 배우는 분을 위한 설명</h3>
+      <p>기업의 재무제표(재무상태표, 손익계산서)에는 매출액, 자산, 부채, 순이익 등 수많은 숫자가 있습니다. 그런데 단순히 "순이익 100억원"이라는 숫자만으로는 그 기업이 잘하고 있는지 알기 어렵습니다. 자산이 1조원인 기업의 100억원 이익과, 자산이 200억원인 기업의 100억원 이익은 전혀 다른 의미입니다.</p>
+      <p><strong>재무비율</strong>은 이런 숫자들의 관계를 비율로 표현해서 기업의 건강 상태를 파악하는 도구입니다. 병원 건강검진에서 혈당·혈압·콜레스테롤을 따로 측정하듯, 재무비율도 기업을 여러 각도에서 진단합니다.</p>
+      <div class="analogy">
+        <strong>재무비율의 4가지 분류</strong>
+        <b>수익성 비율</b>: 얼마나 이익을 잘 내는가? → ROE, ROA, 순이익률<br>
+        <b>유동성 비율</b>: 단기 빚을 갚을 능력이 있는가? → 유동비율, 당좌비율<br>
+        <b>레버리지 비율</b>: 부채를 얼마나 활용하는가? → 자기자본승수, 이자보상비율<br>
+        <b>효율성 비율</b>: 자산을 얼마나 효율적으로 쓰는가? → 총자산회전율, 재고자산회전일수
+      </div>
+      <p>DuPont 분해는 이 네 가지 측면 중 수익성(순이익률) + 효율성(자산회전율) + 레버리지(자기자본승수)를 한 공식으로 묶어, ROE가 왜 높은지 원인을 파악하게 해줍니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>DuPont 분해 (ROE 분해)</h3>
+      <p>ROE를 세 가지 요인으로 분해하여 수익성·효율성·레버리지를 분리 분석합니다.</p>
+      <div class="formula">
+        <span class="label">DuPont Identity</span>
+        ROE = 순이익률(Profit Margin) × 총자산회전율(Asset Turnover) × 자기자본승수(Equity Multiplier)
+        <br><br>
+        ROE = (순이익 / 매출액) × (매출액 / 총자산) × (총자산 / 자기자본)
+        <br><br>
+        ROE = ROA × Equity Multiplier
+        <br>
+        ROA = Profit Margin × Asset Turnover
+      </div>
+      <div class="tip"><strong>시험 포인트</strong>ROE가 높더라도 자기자본승수(부채)가 높아서일 수 있음 → 재무건전성 주의. DuPont 분해로 어떤 요인이 주도했는지 파악.</div>
+    </div>
+
+    <div class="ratio-grid">
+      <div class="ratio-card">
+        <div class="ratio-name">유동비율 (Current Ratio)</div>
+        <div class="ratio-formula">유동자산 / 유동부채</div>
+        <div class="ratio-desc">단기 채무 상환 능력. 높을수록 양호. 일반적으로 2 이상 선호.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">당좌비율 (Quick Ratio)</div>
+        <div class="ratio-formula">(유동자산 - 재고자산) / 유동부채</div>
+        <div class="ratio-desc">재고 제외 단기 유동성. 1 이상이면 양호. 더 보수적 지표.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">총자산이익률 (ROA)</div>
+        <div class="ratio-formula">순이익 / 총자산</div>
+        <div class="ratio-desc">자산 활용 수익성. 부채 조달 포함 전체 자산 대비 이익률.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">자기자본이익률 (ROE)</div>
+        <div class="ratio-formula">순이익 / 자기자본</div>
+        <div class="ratio-desc">주주 관점 수익성. ROA보다 높으면 레버리지 효과 존재.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">주가수익비율 (PER)</div>
+        <div class="ratio-formula">주가 / EPS</div>
+        <div class="ratio-desc">1주당 이익 대비 주가. 높을수록 고평가 혹은 성장 기대.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">주당순이익 (EPS)</div>
+        <div class="ratio-formula">순이익 / 발행주식수</div>
+        <div class="ratio-desc">주당 귀속 이익. 배당 지급 능력 및 주가 산정의 기초.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">이자보상비율 (TIE)</div>
+        <div class="ratio-formula">EBIT / 이자비용</div>
+        <div class="ratio-desc">이자 지급 능력. 1 미만이면 이자도 못 내는 상황.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">현금보상비율 (Cash Coverage)</div>
+        <div class="ratio-formula">(EBIT + 감가상각) / 이자비용</div>
+        <div class="ratio-desc">현금 기준 이자 상환 능력. TIE보다 보수적 측정.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">자기자본승수 (Equity Multiplier)</div>
+        <div class="ratio-formula">총자산 / 자기자본</div>
+        <div class="ratio-desc">레버리지 지표. 높을수록 부채 비중 높음 (= 1 + 부채비율).</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">총자산회전율 (Asset Turnover)</div>
+        <div class="ratio-formula">매출액 / 총자산</div>
+        <div class="ratio-desc">자산으로 얼마나 매출을 창출하는지. 효율성 지표.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">재고자산회전일수</div>
+        <div class="ratio-formula">365 / (매출원가 / 평균재고)</div>
+        <div class="ratio-desc">재고를 소진하는 평균 일수. 짧을수록 효율적 재고 관리.</div>
+      </div>
+      <div class="ratio-card">
+        <div class="ratio-name">순이익률 (Profit Margin)</div>
+        <div class="ratio-formula">순이익 / 매출액</div>
+        <div class="ratio-desc">매출 대비 순이익 비중. 수익성 분석의 기본 지표.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 화폐의 시간가치 ===== -->
+  <section class="section" id="tvm">
+    <div class="section-header">
+      <div class="section-icon">⏱</div>
+      <h2>화폐의 시간가치 (Time Value of Money)</h2>
+      <span class="badge">매 시험 필수</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 왜 오늘의 돈이 내일의 돈보다 가치 있을까?</h3>
+      <p>거시경제학에서 배운 이자율 개념을 기억하시나요? 화폐의 시간가치(TVM)는 그 이자율의 미시적 응용입니다. 지금 당장 100만원을 받는 것이 1년 후 100만원을 받는 것보다 유리한 이유는 세 가지입니다.</p>
+      <div class="analogy">
+        <strong>오늘 돈이 더 가치 있는 3가지 이유</strong>
+        ① <b>투자 기회(기회비용)</b>: 지금 받아 은행에 맡기면 이자가 붙습니다. 1년 후 받으면 그 이자를 포기한 셈입니다.<br>
+        ② <b>인플레이션</b>: 거시경제학에서 배웠듯, 물가가 오르면 1년 후 100만원의 실질 구매력은 오늘보다 작습니다.<br>
+        ③ <b>불확실성(위험)</b>: 미래에 실제로 돈을 받을 수 있다는 보장이 없습니다.
+      </div>
+      <p><strong>현재가치(PV)</strong>는 미래에 받을 돈을 오늘 기준으로 환산한 값입니다. 이자율(할인율) r이 클수록 미래 돈을 더 많이 할인하므로 현재가치는 작아집니다. <strong>미래가치(FV)</strong>는 반대로 오늘 돈을 미래 시점으로 불린 값입니다.</p>
+      <p>기업금융의 거의 모든 계산(채권 가격, 주식 가치, 투자 평가)이 이 PV 개념 위에 세워집니다. TVM을 확실히 이해하면 나머지 개념들이 훨씬 쉬워집니다.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>현재가치 (PV) & 미래가치 (FV)</h3>
+        <div class="formula">
+          FV = PV × (1 + r)ⁿ
+          <br>
+          PV = FV / (1 + r)ⁿ = FV × (1+r)⁻ⁿ
+        </div>
+        <p>r = 기간 이자율, n = 기간 수</p>
+      </div>
+      <div class="card">
+        <h3>연속복리 (Continuous Compounding)</h3>
+        <div class="formula">
+          FV = PV × e<sup>rT</sup>
+          <br>
+          PV = FV × e<sup>-rT</sup>
+          <br><br>
+          EAR = e<sup>APR</sup> - 1
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>APR vs. EAR (연간이자율 비교)</h3>
+      <div class="formula">
+        <span class="label">핵심 공식</span>
+        EAR = (1 + APR/m)ᵐ - 1<br><br>
+        APR = m × [(1 + EAR)^(1/m) - 1]<br><br>
+        여기서 m = 연간 복리 횟수 (월별 = 12, 분기 = 4, 반기 = 2)
+      </div>
+      <div class="tip"><strong>자주 출제</strong>월별 납입 대출: APR ÷ 12 = 월이자율. EAR &gt; APR (m &gt; 1일 때). 연속복리 EAR = e^r - 1.</div>
+    </div>
+
+    <div class="card">
+      <h3>영구연금 (Perpetuity) & 성장 영구연금</h3>
+      <div class="formula">
+        일반 영구연금: PV = C / r
+        <br><br>
+        성장 영구연금: PV = C / (r - g)  ← Gordon Model과 동일
+        <br>
+        (단, r > g 조건 필수)
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>연금 (Annuity)</h3>
+      <div class="formula">
+        <span class="label">연금 현재가치</span>
+        PV = C × [1 - (1+r)⁻ⁿ] / r
+        <br><br>
+        <span class="label">연금 미래가치</span>
+        FV = C × [(1+r)ⁿ - 1] / r
+        <br><br>
+        <span class="label">PMT 계산 (대출 월납입액)</span>
+        C = PV × r / [1 - (1+r)⁻ⁿ]
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>실질이자율 (Fisher 효과)</h3>
+      <div class="formula">
+        (1 + 명목이자율) = (1 + 실질이자율) × (1 + 인플레이션율)
+        <br><br>
+        근사식: 실질이자율 ≈ 명목이자율 - 인플레이션율
+      </div>
+      <div class="tip"><strong>기출 포인트</strong>환율 변동이 있을 때 외국 T-bill의 국내 수익률 = (1 + r_foreign) × (1 + 환율변동률) - 1</div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 채권 ===== -->
+  <section class="section" id="bonds">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <h2>채권 가치평가 (Bond Valuation)</h2>
+      <span class="badge">계산 필수</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 채권(Bond)이란? — 기업이 발행하는 차용증</h3>
+      <p><strong>채권</strong>이란 기업이나 정부가 돈을 빌리면서 발행하는 차용증입니다. 채권을 사는 사람(투자자)은 기업에 돈을 빌려주고, 기업은 일정 기간마다 이자(쿠폰)를 지급한 뒤 만기에 원금(액면가)을 돌려줍니다. 주식과 달리 채권은 받을 금액이 처음부터 정해져 있습니다.</p>
+      <div class="analogy">
+        <strong>채권의 4가지 핵심 요소</strong>
+        <b>액면가(Face Value, F)</b>: 만기에 돌려받는 원금. 보통 1,000달러 또는 10만원 단위<br>
+        <b>쿠폰(Coupon, C)</b>: 매 기간 받는 이자 = 액면가 × 쿠폰율. 예) 액면 100만원, 쿠폰율 5% → 매년 5만원<br>
+        <b>만기(Maturity, n)</b>: 원금을 돌려받는 기간. 1년~30년 이상 다양<br>
+        <b>YTM(만기수익률)</b>: 채권을 지금 사서 만기까지 보유할 때의 연 수익률. 시장 금리 역할을 함
+      </div>
+      <p><strong>핵심 관계:</strong> 채권 가격과 YTM(시장금리)은 반대로 움직입니다. 거시경제학에서 "금리 상승 → 채권 가격 하락"을 배웠다면 그게 바로 이 원리입니다. 시장 금리가 올라가면 기존 채권의 쿠폰이 상대적으로 낮아지므로 가격이 떨어집니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>채권 가격 결정 공식</h3>
+      <div class="formula">
+        <span class="label">채권 기본 가격</span>
+        P = Σ [C / (1+YTM)ᵗ] + [F / (1+YTM)ⁿ]
+        <br><br>
+        P = C × [1 - (1+YTM)⁻ⁿ] / YTM + F × (1+YTM)⁻ⁿ
+        <br><br>
+        여기서: C = 쿠폰, F = 액면가, n = 만기, YTM = 만기수익률
+      </div>
+      <div class="tip"><strong>중요 관계</strong>YTM > 쿠폰율 → 할인 발행(P < 액면가) | YTM < 쿠폰율 → 할증 발행(P > 액면가) | YTM = 쿠폰율 → 액면 발행</div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>순가격 vs. 더티가격</h3>
+        <p><strong>더티가격(Dirty Price)</strong>: 실제 거래 가격 = 순가격 + 경과이자</p>
+        <p><strong>순가격(Clean Price)</strong>: 호가 가격 (경과이자 제외)</p>
+        <div class="formula">
+          경과이자 = C × (경과일수 / 쿠폰 지급 주기)
+        </div>
+      </div>
+      <div class="card">
+        <h3>채권 종류 비교</h3>
+        <div class="table-wrap"><table>
+          <tr><th>종류</th><th>특징</th></tr>
+          <tr><td>고정금리채</td><td>이자율 위험 높음, 가격변동 큼</td></tr>
+          <tr><td>변동금리채</td><td>이자율 위험 낮음, 시장금리 연동</td></tr>
+          <tr><td>전환사채(CB)</td><td>주식 전환 옵션, 낮은 쿠폰</td></tr>
+          <tr><td>콜어블채권</td><td>발행자 조기상환 권리</td></tr>
+          <tr><td>이자전용(IO)</td><td>만기에 원금 일시 상환</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>채권 듀레이션 (Duration)</h3>
+      <p>채권의 이자율 위험(가격 민감도)을 측정하는 지표. 현금흐름의 가중평균 회수기간.</p>
+      <div class="formula">
+        <span class="label">Macaulay Duration</span>
+        D = Σ [t × PV(C_t)] / P
+        <br><br>
+        여기서 t = 현금흐름 발생 시점, PV(C_t) = t시점 현금흐름의 현재가치, P = 채권 현재가격
+        <br><br>
+        가격변화율 ≈ -D × (ΔYTM / (1+YTM))
+      </div>
+      <div class="tip"><strong>듀레이션 특성</strong>만기가 길수록 ↑ | 쿠폰율이 낮을수록 ↑ | YTM이 낮을수록 ↑ | 이표채 듀레이션 &lt; 만기</div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 주식 ===== -->
+  <section class="section" id="stocks">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <h2>주식 가치평가 (Stock Valuation)</h2>
+      <span class="badge">Gordon Model 필수</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 주식의 가치는 어떻게 결정되는가?</h3>
+      <p>채권은 받을 쿠폰과 액면가가 처음부터 확정되어 있어 가격 계산이 비교적 명확합니다. 반면 <strong>주식</strong>은 만기도 없고 배당도 불확실합니다. 그래서 주식의 이론 가격은 <em>"미래에 받을 모든 배당금의 현재가치 합"</em>으로 계산합니다.</p>
+      <div class="analogy">
+        <strong>직관적 이해</strong>
+        주식을 산다는 것 = 그 기업이 앞으로 영원히 지급할 배당금에 대한 권리를 사는 것<br><br>
+        <b>주가가 높아지는 조건</b>:<br>
+        · 배당금(D)이 클수록 → 주가 ↑<br>
+        · 배당 성장률(g)이 높을수록 → 주가 ↑<br>
+        · 요구수익률(r, 할인율)이 낮을수록 → 주가 ↑
+      </div>
+      <p><strong>요구수익률(r)</strong>은 투자자가 이 주식에 기대하는 최소 수익률입니다. 거시경제학의 이자율처럼, 위험이 클수록 r이 높아지고 주가는 낮아집니다. Gordon Growth Model은 배당이 매년 일정 비율 g로 영원히 성장한다고 가정하여 이 무한급수를 간단한 공식으로 압축한 것입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>배당할인모형 — Gordon Growth Model</h3>
+      <div class="formula">
+        <span class="label">고든 성장 모형</span>
+        P₀ = D₁ / (r - g)
+        <br><br>
+        P₀ = D₀ × (1 + g) / (r - g)
+        <br><br>
+        여기서: D₁ = 다음 기 배당금, r = 요구수익률, g = 배당 성장률
+        <br><br>
+        요구수익률: r = D₁/P₀ + g  ← 배당수익률 + 자본이득률
+      </div>
+      <div class="tip"><strong>기출 포인트</strong>g = 0이면 영구연금(PV = D/r). r과 g의 단위를 통일해야 함. D₁ = D₀ × (1+g) 주의.</div>
+    </div>
+
+    <div class="card">
+      <h3>기출 계산 예제 (2023 기말)</h3>
+      <p>어떤 주식의 내년 배당금 D₁ = $20, 요구수익률 r = 10%, 성장률 g = 6%일 때 현재 주가는?</p>
+      <div class="formula">
+        P₀ = D₁ / (r - g) = 20 / (0.10 - 0.06) = 20 / 0.04 = <strong>$500</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 위험과 수익률 ===== -->
+  <section class="section" id="risk">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <h2>위험과 수익률 (Risk & Return)</h2>
+      <span class="badge">CAPM / SML 매 시험</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 위험을 감수할수록 더 높은 수익이 따라오는가?</h3>
+      <p>거시경제학에서 명목이자율과 실질이자율을 구분했듯, 기업금융에서는 <strong>위험(risk)</strong>을 정밀하게 측정합니다. 핵심 원칙은 단순합니다: <em>"위험이 클수록 투자자들은 더 높은 수익을 요구한다."</em> 은행 예금보다 주식이 더 높은 기대수익률을 가지는 이유가 바로 이것입니다.</p>
+      <div class="analogy">
+        <strong>가장 중요한 구분: 두 종류의 위험</strong>
+        <b>체계적 위험 (시장 위험, Systematic Risk)</b><br>
+        경기침체, 금리변동, 인플레이션처럼 모든 기업에 영향을 미치는 위험입니다. 삼성전자와 현대차를 동시에 사더라도 경기침체가 오면 둘 다 떨어집니다. 아무리 분산투자를 해도 제거할 수 없습니다.<br><br>
+        <b>비체계적 위험 (개별 위험, Unsystematic Risk)</b><br>
+        특정 기업의 CEO 스캔들, 공장 화재처럼 그 기업에만 해당하는 위험입니다. 여러 종목에 분산 투자하면 한 종목이 떨어져도 다른 종목이 보완해주어 위험이 줄어듭니다.<br><br>
+        → 금융시장은 <b>분산으로 제거 가능한 위험(비체계적)</b>에 대해서는 보상을 주지 않습니다. 오직 피할 수 없는 <b>체계적 위험(β)</b>에만 위험프리미엄이 붙습니다.
+      </div>
+      <p><strong>베타(β)</strong>는 개별 자산이 시장 전체와 얼마나 같이 움직이는지 나타내는 체계적 위험의 척도입니다. β=1이면 시장과 똑같이, β=2이면 시장이 10% 오를 때 20% 오르는 고위험 자산입니다. <strong>CAPM</strong>은 이 β를 이용해 "이 자산이 받아야 할 공정한 기대수익률"을 계산하는 모형입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>수익률의 통계적 측정</h3>
+      <div class="formula">
+        기대수익률: E(r) = Σ [pᵢ × rᵢ]
+        <br><br>
+        분산(모집단): σ² = Σ [pᵢ × (rᵢ - E(r))²]
+        <br><br>
+        표본분산: s² = Σ (rᵢ - r̄)² / (n - 1)   ← n-1로 나눔에 주의!
+        <br><br>
+        공분산: Cov(rᵢ, rⱼ) = Σ [pᵢ × (rᵢ - E(rᵢ)) × (rⱼ - E(rⱼ))]
+        <br><br>
+        상관계수: ρᵢⱼ = Cov(rᵢ, rⱼ) / (σᵢ × σⱼ)
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>포트폴리오 분산</h3>
+      <div class="formula">
+        2자산 포트폴리오 분산:
+        σ²ₚ = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·Cov(r₁,r₂)
+        <br><br>
+        = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·ρ₁₂·σ₁·σ₂
+      </div>
+      <div class="tip"><strong>분산 투자 효과</strong>ρ &lt; 1이면 포트폴리오 위험이 가중평균 위험보다 낮아짐. ρ = -1이면 완전 헤지 가능.</div>
+    </div>
+
+    <div class="card">
+      <h3>체계적 위험 — Beta (β)</h3>
+      <div class="formula">
+        β = Cov(rᵢ, rM) / Var(rM) = ρᵢM × σᵢ / σM
+        <br><br>
+        β = 1: 시장과 동일한 위험
+        β > 1: 시장보다 변동성 큼 (공격적)
+        β < 1: 시장보다 변동성 작음 (방어적)
+        β = 0: 무위험자산 (T-bill)
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>CAPM & 증권시장선 (SML)</h3>
+      <div class="formula">
+        <span class="label">CAPM</span>
+        E(rᵢ) = r_f + βᵢ × [E(rM) - r_f]
+        <br><br>
+        여기서:
+        r_f = 무위험수익률
+        E(rM) = 시장 기대수익률
+        [E(rM) - r_f] = 시장 위험프리미엄
+        βᵢ × [E(rM) - r_f] = 위험프리미엄
+      </div>
+      <div class="tip">
+        <strong>2025 기말 기출 형태</strong>
+        SML 방정식: E(r) = 0.3368 + 1.3632 × β<br>
+        → r_f = 0.3368%, 시장 위험프리미엄 = 1.3632%<br>
+        → β 값을 주고 균형 기대수익률 계산 또는 β 역산
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>위험의 분류</h3>
+      <div class="table-wrap"><table>
+        <tr><th>구분</th><th>내용</th><th>분산투자</th></tr>
+        <tr><td>체계적 위험<br>(Systematic)</td><td>시장 전체 위험 (경기, 금리, 인플레이션)</td><td>제거 불가</td></tr>
+        <tr><td>비체계적 위험<br>(Unsystematic)</td><td>개별 기업 위험 (경영진, 산업 특수요인)</td><td>분산으로 제거 가능</td></tr>
+        <tr><td>총위험</td><td>체계적 위험 + 비체계적 위험</td><td>—</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. WACC ===== -->
+  <section class="section" id="wacc">
+    <div class="section-header">
+      <div class="section-icon">🏗</div>
+      <h2>자본비용 & WACC</h2>
+      <span class="badge">기말 필수</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 기업이 자본을 조달하는 데 왜 비용이 드는가?</h3>
+      <p>기업이 사업을 하려면 돈이 필요합니다. 이 돈은 두 가지 방법으로 조달합니다: <strong>부채(채권·대출)</strong>를 빌리거나, <strong>주식을 발행</strong>해 투자자로부터 받거나. 두 방법 모두 공짜가 아닙니다.</p>
+      <div class="analogy">
+        <strong>자본 조달의 두 원천과 각각의 비용</strong>
+        <b>부채(D, Debt)</b> — 채권자에게 이자를 냅니다 → 부채비용(r_D)<br>
+        단, 이자는 세전 비용으로 처리돼 세금이 줄어드는 효과가 있습니다. 실제 부채비용 = r_D × (1 - 세율)<br><br>
+        <b>자기자본(E, Equity)</b> — 주주들은 배당이나 주가 상승을 기대합니다 → 자기자본비용(r_E)<br>
+        이는 눈에 보이는 비용이 아니지만, 주주가 요구하는 수익률 이상을 내지 못하면 주가가 하락합니다.<br>
+        r_E는 CAPM으로 추정: r_f + β × 시장위험프리미엄
+      </div>
+      <p><strong>WACC</strong>는 두 자본원천의 비율로 가중 평균한 전체 자본 조달 비용입니다. 기업이 새 투자 프로젝트를 평가할 때, 그 프로젝트의 수익률이 WACC보다 높아야 주주 가치가 늘어납니다. WACC는 기업 입장에서 "이 정도는 벌어야 본전"인 최소 수익률 기준선입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>가중평균자본비용 (WACC)</h3>
+      <div class="formula">
+        <span class="label">WACC</span>
+        WACC = (E/V) × r_E + (D/V) × r_D × (1 - T_c)
+        <br><br>
+        V = E + D  (E = 자기자본 시장가치, D = 부채 시장가치)
+        <br><br>
+        r_E = 자기자본비용 (CAPM으로 추정)
+        r_D = 부채비용 (YTM 또는 이자율)
+        T_c = 법인세율
+      </div>
+      <div class="tip"><strong>세금 효과</strong>부채 이자는 세전 비용 → r_D × (1-T_c)로 세후 비용 적용. 자기자본은 세금 혜택 없음.</div>
+    </div>
+
+    <div class="card">
+      <h3>기출 계산 예제 (2023 기말)</h3>
+      <p>자기자본 60억, 부채 40억, r_E = 12%, r_D = 6%, T_c = 25%일 때 WACC는?</p>
+      <div class="formula">
+        E/V = 60/100 = 0.6, D/V = 40/100 = 0.4
+        <br>
+        WACC = 0.6 × 12% + 0.4 × 6% × (1 - 0.25)
+        <br>
+        = 7.2% + 1.8% = <strong>9.0%</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>자본비용 추정 방법</h3>
+      <div class="table-wrap"><table>
+        <tr><th>자본</th><th>비용 추정</th></tr>
+        <tr><td>자기자본 (r_E)</td><td>CAPM: r_f + β × (E(rM) - r_f) 또는 Gordon 모형: D₁/P₀ + g</td></tr>
+        <tr><td>부채 (r_D)</td><td>채권 YTM 또는 이자율 (세후 = r_D × (1-T))</td></tr>
+        <tr><td>우선주 (r_P)</td><td>우선주배당 / 우선주가격</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===== 7. 현금흐름 ===== -->
+  <section class="section" id="cashflow">
+    <div class="section-header">
+      <div class="section-icon">💸</div>
+      <h2>현금흐름 분석 (Cash Flow Analysis)</h2>
+      <span class="badge">중간 필수</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 회계 이익 ≠ 현금흐름 — 왜 구분해야 하는가?</h3>
+      <p>"매출이 발생했다고 해서 바로 현금이 들어오는 건 아니다." 이 차이가 현금흐름 분석의 출발점입니다. 기업은 제품을 팔고 외상을 줄 수 있고, 기계를 구입한 비용을 여러 해에 나눠 회계상 비용으로 처리할 수도 있습니다. 그래서 회계 장부의 이익과 실제 통장에 들어온 돈은 다릅니다.</p>
+      <div class="analogy">
+        <strong>감가상각이 핵심 — 비현금 비용의 대표 사례</strong>
+        기업이 기계를 1억원에 구입했다고 가정합니다.<br><br>
+        <b>현금 흐름 기준</b>: 구입 당해에 현금 1억원이 나갑니다.<br>
+        <b>회계 기준</b>: 기계를 5년 동안 쓴다고 가정하면 매년 2천만원씩 5년에 걸쳐 비용으로 처리합니다(감가상각).<br><br>
+        → OCF를 계산할 때 감가상각을 다시 더해주는 이유: 실제 현금이 나간 게 아닌데 비용처리 됐기 때문<br>
+        → 단, 감가상각이 크면 세금이 줄어드는 <b>절세 효과(Tax Shield)</b>는 진짜 현금 이익입니다
+      </div>
+      <p>거시경제학의 GDP 구성요소 중 <strong>투자(I)</strong>가 기업의 자본지출(CAPEX)에 해당합니다. 현금흐름 분석에서는 이 투자 지출과 운전자본 변화까지 모두 고려해야 기업의 실제 현금 창출 능력을 파악할 수 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>영업현금흐름 (OCF)</h3>
+      <div class="formula">
+        OCF = EBIT + 감가상각 - 세금
+        <br><br>
+        = (매출 - 비용 - 감가상각)(1-T) + 감가상각
+        <br><br>
+        = (매출 - 비용)(1-T) + 감가상각 × T   ← 감가상각 절세효과 명시
+      </div>
+      <div class="tip"><strong>주의</strong>감가상각은 현금 지출이 아니지만 세금 절감 효과가 있어 OCF에 더해줌 (비현금비용 환원).</div>
+    </div>
+
+    <div class="card">
+      <h3>기업 전체 현금흐름 (CFFA)</h3>
+      <div class="formula">
+        <span class="label">CFFA (Cash Flow From Assets)</span>
+        CFFA = OCF - 순자본지출(NCS) - 순운전자본증가(ΔNWC)
+        <br><br>
+        순자본지출 = 자본지출 - 감가상각
+        <br>
+        순운전자본 = 유동자산 - 유동부채
+        <br><br>
+        CFFA = 채권자에게 귀속 현금흐름 + 주주에게 귀속 현금흐름
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>MACRS 감가상각 (자본예산)</h3>
+      <p>미국식 가속상각법. 초기에 더 많은 감가상각을 인식하여 세금 절감 효과를 앞당김.</p>
+      <div class="formula">
+        세금 절감액(Tax Shield) = 감가상각 × 세율(T)
+        <br><br>
+        감가상각 절세효과 PV = Σ [감가상각_t × T / (1+r)ᵗ]
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. 대출 상환 ===== -->
+  <section class="section" id="loan">
+    <div class="section-header">
+      <div class="section-icon">🏦</div>
+      <h2>대출 상환 (Loan Amortization)</h2>
+      <span class="badge">계산표 출제</span>
+    </div>
+
+    <div class="concept-intro">
+      <h3>💡 대출 상환 방식 — 주택담보대출과 같은 원리</h3>
+      <p>주택담보대출을 받으면 매달 원금과 이자를 함께 갚습니다. 이것이 <strong>원리금균등상환(Amortizing Loan)</strong>입니다. 매달 내는 금액은 같지만, 그 안에서 이자와 원금의 비중이 매달 달라집니다.</p>
+      <div class="analogy">
+        <strong>원리금균등상환의 구조 변화</strong>
+        매 기간 납입액(PMT)은 동일하지만 구성이 달라집니다.<br><br>
+        <b>초반 (잔액이 많을 때)</b>: 이자 = 잔액 × 이자율이 크므로, 납입액 중 <b>이자 비중이 높고</b> 원금 상환은 적습니다.<br>
+        <b>후반 (잔액이 줄었을 때)</b>: 이자가 줄어드므로, 같은 납입액 중 <b>원금 상환 비중이 높아집니다.</b><br><br>
+        → 이것이 주택담보대출 초반에는 원금이 거의 안 줄어드는 것처럼 느껴지는 이유입니다.
+      </div>
+      <p>시험에서는 이 원리금균등상환표(Amortization Schedule)를 직접 작성하는 문제가 자주 출제됩니다. 각 기간의 이자 = 기초잔액 × r, 원금상환 = PMT − 이자, 기말잔액 = 기초잔액 − 원금상환 순서로 계산하면 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>원리금균등상환 (Amortizing Loan)</h3>
+      <div class="formula">
+        월납입액(PMT) = PV × r / [1 - (1+r)⁻ⁿ]
+        <br><br>
+        매 기간:
+        이자 = 기초 잔액 × r
+        원금 상환 = PMT - 이자
+        기말 잔액 = 기초 잔액 - 원금 상환
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>상환 방식 비교</h3>
+      <div class="table-wrap"><table class="compare-table">
+        <tr><th>방식</th><th>매 기 납입액</th><th>특징</th></tr>
+        <tr><td>원리금균등<br>(Amortizing)</td><td>동일 (PMT 일정)</td><td>초기 이자 비중 높고 후기 원금 비중 높음</td></tr>
+        <tr><td>이자만 납입<br>(Interest-only)</td><td>이자만 납입<br>만기에 원금 상환</td><td>매 기 납입액 낮지만 만기 부담 큼</td></tr>
+        <tr><td>일시상환<br>(Bullet)</td><td>없음 (또는 이자만)</td><td>만기에 원리금 일시 상환</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>기출 상환 계획표 (2025 중간 유형)</h3>
+      <p>대출 원금 600,000,000원, YTM 7%, 3년 만기, 매년 원리금 균등 상환시 PMT는?</p>
+      <div class="formula">
+        PMT = 600,000,000 × 0.07 / [1 - (1.07)⁻³]
+        <br>
+        = 42,000,000 / (1 - 0.8163)
+        <br>
+        = 42,000,000 / 0.1837
+        <br>
+        ≈ <strong>228,621,만원</strong>
+      </div>
+      <div class="table-wrap"><table>
+        <tr><th>연도</th><th>기초잔액</th><th>이자</th><th>원금상환</th><th>기말잔액</th></tr>
+        <tr><td>1</td><td>600,000,000</td><td>42,000,000</td><td>186,621,000</td><td>413,379,000</td></tr>
+        <tr><td>2</td><td>413,379,000</td><td>28,937,000</td><td>199,684,000</td><td>213,695,000</td></tr>
+        <tr><td>3</td><td>213,695,000</td><td>14,959,000</td><td>213,695,000</td><td>0</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===== 연습문제 ===== -->
+  <section class="section" id="practice-ratios">
+    <div class="section-header">
+      <div class="section-icon">✏️</div>
+      <h2>연습문제 — 재무비율</h2>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2022 중간)</div>
+      <div class="q-text">
+        어떤 기업의 재무제표: 매출액 500억, 순이익 40억, 총자산 400억, 자기자본 200억.<br>
+        (1) ROA를 계산하라.<br>
+        (2) ROE를 계산하라.<br>
+        (3) DuPont 분해를 통해 ROE = 순이익률 × 총자산회전율 × 자기자본승수를 구하라.
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        (1) ROA = 순이익/총자산 = 40/400 = <strong>10%</strong><br>
+        (2) ROE = 순이익/자기자본 = 40/200 = <strong>20%</strong><br>
+        (3) DuPont 분해:<br>
+        - 순이익률 = 40/500 = 8%<br>
+        - 총자산회전율 = 500/400 = 1.25회<br>
+        - 자기자본승수 = 400/200 = 2배<br>
+        - ROE = 8% × 1.25 × 2 = <strong>20%</strong> ✓
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2023 중간)</div>
+      <div class="q-text">
+        유동자산 300억 (재고자산 100억 포함), 유동부채 150억, 매출원가 600억일 때<br>
+        (1) 유동비율 (2) 당좌비율 (3) 재고자산회전일수를 구하라.
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        (1) 유동비율 = 300/150 = <strong>2.0</strong><br>
+        (2) 당좌비율 = (300-100)/150 = 200/150 = <strong>1.33</strong><br>
+        (3) 재고자산회전율 = 600/100 = 6회<br>
+        재고자산회전일수 = 365/6 = <strong>약 61일</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practice-tvm">
+    <div class="section-header">
+      <div class="section-icon">✏️</div>
+      <h2>연습문제 — 화폐의 시간가치</h2>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2022 중간)</div>
+      <div class="q-text">
+        연 APR 12%로 월복리 계산할 때 EAR은 얼마인가?
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        EAR = (1 + APR/m)ᵐ - 1 = (1 + 0.12/12)¹² - 1<br>
+        = (1.01)¹² - 1 = 1.126825 - 1 = <strong>12.6825%</strong>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2023 중간)</div>
+      <div class="q-text">
+        명목이자율 5%, 인플레이션율 2.1%일 때 실질이자율은? (Fisher 방정식 이용)
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        (1 + 명목) = (1 + 실질) × (1 + 인플레이션)<br>
+        (1 + 실질) = 1.05 / 1.021 = 1.028403...<br>
+        실질이자율 = <strong>약 2.8403%</strong><br>
+        (근사: 5% - 2.1% = 2.9%, 실제값과 약간 차이)
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (영구연금)</div>
+      <div class="q-text">
+        매년 말 500만원을 영구히 지급하는 연금의 현재가치는? (할인율 10%)
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        PV = C/r = 500만원 / 0.10 = <strong>5,000만원</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practice-bonds">
+    <div class="section-header">
+      <div class="section-icon">✏️</div>
+      <h2>연습문제 — 채권</h2>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2025 중간)</div>
+      <div class="q-text">
+        액면가 10,000원, 쿠폰율 5% (연 1회 지급), 만기 3년인 채권. YTM이 7%로 상승하면 채권 가격은?
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        쿠폰 C = 10,000 × 5% = 500원<br>
+        P = 500/(1.07) + 500/(1.07)² + 500/(1.07)³ + 10,000/(1.07)³<br>
+        = 467.29 + 436.72 + 408.15 + 8,162.98<br>
+        = <strong>약 9,475원</strong> (YTM > 쿠폰율 → 할인 발행 확인)
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2022 기말)</div>
+      <div class="q-text">
+        채권 가격 9,500원, 액면가 10,000원, 쿠폰율 4% (연 1회), 만기 2년. YTM은?
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        9,500 = 400/(1+y) + 10,400/(1+y)²<br>
+        시행착오 또는 재무계산기:<br>
+        y ≈ <strong>6.5~7% 수준</strong> (정확한 값은 수치 계산 필요)<br>
+        → 가격 &lt; 액면가이므로 YTM &gt; 쿠폰율(4%) 확인
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practice-risk">
+    <div class="section-header">
+      <div class="section-icon">✏️</div>
+      <h2>연습문제 — 위험과 수익률</h2>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2025 기말)</div>
+      <div class="q-text">
+        주식 A의 시장 포트폴리오 대비 공분산 = 0.0084, 시장 분산 = 0.0172일 때 베타는?<br>
+        무위험이자율 = 2%, 시장 기대수익률 = 10%일 때 주식 A의 균형 기대수익률은?
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        β = Cov(rA, rM) / Var(rM) = 0.0084 / 0.0172 = <strong>0.4884</strong><br>
+        E(rA) = r_f + β × (E(rM) - r_f)<br>
+        = 2% + 0.4884 × (10% - 2%)<br>
+        = 2% + 0.4884 × 8%<br>
+        = 2% + 3.907% = <strong>약 5.91%</strong>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="q-label">기출 유형 (2023 중간)</div>
+      <div class="q-text">
+        주식 X 수익률 데이터: 10%, 5%, -3%, 8%, 7% (5개 관측치)<br>
+        표본 평균과 표본 분산을 구하라.
+      </div>
+      <button class="toggle-btn" onclick="toggleAnswer(this)">정답 보기</button>
+      <div class="answer-box">
+        표본 평균 r̄ = (10+5-3+8+7)/5 = 27/5 = <strong>5.4%</strong><br><br>
+        편차²: (10-5.4)²=21.16, (5-5.4)²=0.16, (-3-5.4)²=70.56, (8-5.4)²=6.76, (7-5.4)²=2.56<br>
+        합계 = 101.2<br>
+        표본분산 s² = 101.2 / (5-1) = 101.2/4 = <strong>25.3%²</strong><br>
+        표준편차 s = <strong>약 5.03%</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 계산기 ===== -->
+  <section class="section" id="calc-pv">
+    <div class="section-header">
+      <div class="section-icon">🔢</div>
+      <h2>현재가치 (PV) 계산기</h2>
+    </div>
+    <div class="calc-box">
+      <h3>단일 현금흐름 현재가치</h3>
+      <div class="calc-grid">
+        <div class="calc-field"><label>미래가치 (FV)</label><input type="number" id="pv-fv" placeholder="예: 1000000"></div>
+        <div class="calc-field"><label>이자율 r (%)</label><input type="number" id="pv-r" placeholder="예: 5" step="0.01"></div>
+        <div class="calc-field"><label>기간 n</label><input type="number" id="pv-n" placeholder="예: 3"></div>
+      </div>
+      <button class="calc-btn" onclick="calcPV()">계산</button>
+      <div class="calc-result" id="pv-result"></div>
+    </div>
+  </section>
+
+  <section class="section" id="calc-bond">
+    <div class="section-header">
+      <div class="section-icon">🔢</div>
+      <h2>채권 가격 계산기</h2>
+    </div>
+    <div class="calc-box">
+      <h3>채권 현재가격 계산</h3>
+      <div class="calc-grid">
+        <div class="calc-field"><label>액면가 (F)</label><input type="number" id="bond-f" placeholder="예: 10000"></div>
+        <div class="calc-field"><label>쿠폰율 (%) 연간</label><input type="number" id="bond-c" placeholder="예: 5" step="0.01"></div>
+        <div class="calc-field"><label>YTM (%) 연간</label><input type="number" id="bond-ytm" placeholder="예: 7" step="0.01"></div>
+        <div class="calc-field"><label>만기 (년)</label><input type="number" id="bond-n" placeholder="예: 3"></div>
+        <div class="calc-field"><label>쿠폰 지급 횟수/년</label><input type="number" id="bond-m" placeholder="예: 1" value="1"></div>
+      </div>
+      <button class="calc-btn" onclick="calcBond()">계산</button>
+      <div class="calc-result" id="bond-result"></div>
+    </div>
+  </section>
+
+  <section class="section" id="calc-wacc">
+    <div class="section-header">
+      <div class="section-icon">🔢</div>
+      <h2>WACC 계산기</h2>
+    </div>
+    <div class="calc-box">
+      <h3>가중평균자본비용 계산</h3>
+      <div class="calc-grid">
+        <div class="calc-field"><label>자기자본 금액 (E)</label><input type="number" id="wacc-e" placeholder="예: 600"></div>
+        <div class="calc-field"><label>부채 금액 (D)</label><input type="number" id="wacc-d" placeholder="예: 400"></div>
+        <div class="calc-field"><label>자기자본비용 r_E (%)</label><input type="number" id="wacc-re" placeholder="예: 12" step="0.01"></div>
+        <div class="calc-field"><label>부채비용 r_D (%)</label><input type="number" id="wacc-rd" placeholder="예: 6" step="0.01"></div>
+        <div class="calc-field"><label>법인세율 T (%)</label><input type="number" id="wacc-t" placeholder="예: 25" step="0.01"></div>
+      </div>
+      <button class="calc-btn" onclick="calcWACC()">계산</button>
+      <div class="calc-result" id="wacc-result"></div>
+    </div>
+
+    <div class="calc-box">
+      <h3>PMT (월납입액) 계산기</h3>
+      <div class="calc-grid">
+        <div class="calc-field"><label>대출원금 (PV)</label><input type="number" id="pmt-pv" placeholder="예: 100000000"></div>
+        <div class="calc-field"><label>연 이자율 (%)</label><input type="number" id="pmt-r" placeholder="예: 6" step="0.01"></div>
+        <div class="calc-field"><label>대출 기간 (년)</label><input type="number" id="pmt-n" placeholder="예: 20"></div>
+        <div class="calc-field"><label>납입 횟수/년</label><input type="number" id="pmt-m" placeholder="예: 12" value="12"></div>
+      </div>
+      <button class="calc-btn" onclick="calcPMT()">계산</button>
+      <div class="calc-result" id="pmt-result"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== 플래시카드 ===== -->
+  <section class="section" id="flashcards">
+    <div class="section-header">
+      <div class="section-icon">🃏</div>
+      <h2>한영 단어 암기 플래시카드</h2>
+      <span class="badge">클릭해서 뒤집기</span>
+    </div>
+
+    <div class="card">
+      <!-- 카테고리 필터 -->
+      <div class="fc-controls">
+        <button class="fc-cat-btn active" onclick="fcSetCat('all',this)">전체</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('ratio',this)">재무비율</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('tvm',this)">시간가치</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('bond',this)">채권</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('stock',this)">주식</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('risk',this)">위험/수익</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('wacc',this)">WACC</button>
+        <button class="fc-cat-btn" onclick="fcSetCat('cf',this)">현금흐름</button>
+        <button class="fc-mode-btn" onclick="fcToggleMode()">🔄 방향 전환</button>
+      </div>
+
+      <!-- 진행 상황 -->
+      <div class="fc-progress-row">
+        <span>암기 완료</span>
+        <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-prog-fill" style="width:0%"></div></div>
+        <span class="fc-score" id="fc-prog-text">0 / 0</span>
+        <button style="font-size:0.75rem;border:none;background:none;cursor:pointer;color:var(--muted)" onclick="fcResetScore()">초기화</button>
+      </div>
+
+      <!-- 카드 본체 -->
+      <div style="margin-top:18px;">
+        <div class="fc-stage" onclick="fcFlip()">
+          <div class="fc-inner" id="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="fc-lang" id="fc-front-lang">한국어</div>
+              <div class="fc-word" id="fc-front-word">—</div>
+              <div class="fc-sub"  id="fc-front-sub"></div>
+              <div class="fc-hint">클릭하면 영어가 나타납니다</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="fc-lang" id="fc-back-lang">English</div>
+              <div class="fc-word" id="fc-back-word">—</div>
+              <div class="fc-sub"  id="fc-back-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 이전/다음 -->
+        <div class="fc-nav">
+          <button class="fc-nav-btn" id="fc-prev-btn" onclick="fcPrev()">◀ 이전</button>
+          <span class="fc-counter" id="fc-counter">1 / 1</span>
+          <button class="fc-nav-btn" id="fc-next-btn" onclick="fcNext()">다음 ▶</button>
+        </div>
+
+        <!-- 알았어 / 모르겠어 -->
+        <div class="fc-status-row">
+          <button class="fc-know-btn" onclick="fcKnow()">✅ 알았어!</button>
+          <button class="fc-skip-btn" onclick="fcSkip()">❌ 다시 볼게</button>
+          <button class="fc-nav-btn" onclick="fcShuffle()" style="margin-left:8px;font-size:0.8rem;">🔀 섞기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 전체 단어 목록 -->
+  <section class="section" id="vocab-table">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <h2>전체 단어 목록</h2>
+    </div>
+    <div class="card">
+      <input id="vocab-search" type="text" placeholder="한국어 또는 영어로 검색..."
+        style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:9px 14px;font-size:0.9rem;margin-bottom:14px;outline:none"
+        oninput="filterVocab(this.value)">
+      <div class="fc-table-wrap">
+        <table id="vocab-tbl">
+          <thead><tr><th>카테고리</th><th>한국어</th><th>영어 (약어)</th><th>설명</th></tr></thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 재무계산기 실전 연습 ===== -->
+  <section class="section" id="practice-calc">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <h2>재무계산기 실전 연습</h2>
+      <span class="badge">기출 유형 랜덤 출제</span>
+    </div>
+
+    <!-- 점수판 -->
+    <div class="prac-score-bar">
+      <div class="prac-score-item correct-s"><span class="num" id="prac-correct">0</span>정답</div>
+      <div class="prac-score-item wrong-s">  <span class="num" id="prac-wrong">0</span>오답</div>
+      <div class="prac-score-item total-s">  <span class="num" id="prac-total">0</span>시도</div>
+      <button onclick="pracResetScore()" style="margin-left:auto;border:none;background:none;cursor:pointer;color:var(--muted);font-size:0.8rem">점수 초기화</button>
+    </div>
+
+    <!-- 유형 선택 -->
+    <div class="prac-type-row" id="prac-types">
+      <button class="prac-type-btn active" onclick="pracSetType('all',this)">전체 랜덤</button>
+      <button class="prac-type-btn" onclick="pracSetType('pv',this)">현재가치 PV</button>
+      <button class="prac-type-btn" onclick="pracSetType('fv',this)">미래가치 FV</button>
+      <button class="prac-type-btn" onclick="pracSetType('pmt',this)">대출 PMT</button>
+      <button class="prac-type-btn" onclick="pracSetType('bond',this)">채권 가격</button>
+      <button class="prac-type-btn" onclick="pracSetType('wacc',this)">WACC</button>
+      <button class="prac-type-btn" onclick="pracSetType('capm',this)">CAPM/Beta</button>
+      <button class="prac-type-btn" onclick="pracSetType('gordon',this)">Gordon 모형</button>
+      <button class="prac-type-btn" onclick="pracSetType('ear',this)">EAR/APR</button>
+    </div>
+
+    <div class="prac-box" id="prac-main">
+      <div class="prac-problem-text" id="prac-q-text">아래 유형을 선택하고 새 문제를 시작하세요.</div>
+      <div class="prac-inputs" id="prac-inputs"></div>
+      <div class="prac-btn-row">
+        <button class="prac-check-btn" id="prac-check-btn" onclick="pracCheck()">정답 확인</button>
+        <button class="prac-hint-btn" onclick="pracHint()">💡 힌트</button>
+        <button class="prac-new-btn" onclick="pracNew()">🎲 새 문제</button>
+      </div>
+      <div class="prac-feedback" id="prac-feedback"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Navigation active state
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Sidebar toggle for mobile
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+// Close sidebar when nav link is clicked on mobile
+document.querySelectorAll('.nav-link').forEach(function(link) {
+  link.addEventListener('click', function() {
+    if (window.innerWidth <= 900) toggleSidebar();
+  });
+});
+
+// Toggle answer
+function toggleAnswer(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle('show');
+  btn.textContent = box.classList.contains('show') ? '정답 숨기기' : '정답 보기';
+}
+
+// Calculator: PV
+function calcPV() {
+  const fv = parseFloat(document.getElementById('pv-fv').value);
+  const r = parseFloat(document.getElementById('pv-r').value) / 100;
+  const n = parseFloat(document.getElementById('pv-n').value);
+  if (isNaN(fv) || isNaN(r) || isNaN(n)) { alert('모든 값을 입력하세요.'); return; }
+  const pv = fv / Math.pow(1 + r, n);
+  const result = document.getElementById('pv-result');
+  result.innerHTML = `PV = ${fv.toLocaleString()} / (1 + ${r*100}%)^${n} = <strong>${pv.toLocaleString('ko-KR', {maximumFractionDigits: 2})}</strong>`;
+  result.classList.add('show');
+}
+
+// Calculator: Bond Price
+function calcBond() {
+  const F = parseFloat(document.getElementById('bond-f').value);
+  const couponRate = parseFloat(document.getElementById('bond-c').value) / 100;
+  const YTM_annual = parseFloat(document.getElementById('bond-ytm').value) / 100;
+  const years = parseFloat(document.getElementById('bond-n').value);
+  const m = parseFloat(document.getElementById('bond-m').value) || 1;
+
+  if ([F, couponRate, YTM_annual, years].some(isNaN)) { alert('모든 값을 입력하세요.'); return; }
+
+  const C = F * couponRate / m;
+  const r = YTM_annual / m;
+  const n = years * m;
+  let price = 0;
+  for (let t = 1; t <= n; t++) {
+    price += C / Math.pow(1 + r, t);
+  }
+  price += F / Math.pow(1 + r, n);
+
+  const result = document.getElementById('bond-result');
+  const relation = price < F ? '할인 발행 (YTM > 쿠폰율)' : price > F ? '할증 발행 (YTM < 쿠폰율)' : '액면 발행';
+  result.innerHTML = `채권 가격 = <strong>${price.toLocaleString('ko-KR', {maximumFractionDigits: 2})}</strong> 원<br>${relation}`;
+  result.classList.add('show');
+}
+
+// Calculator: WACC
+function calcWACC() {
+  const E = parseFloat(document.getElementById('wacc-e').value);
+  const D = parseFloat(document.getElementById('wacc-d').value);
+  const rE = parseFloat(document.getElementById('wacc-re').value) / 100;
+  const rD = parseFloat(document.getElementById('wacc-rd').value) / 100;
+  const T = parseFloat(document.getElementById('wacc-t').value) / 100;
+
+  if ([E, D, rE, rD, T].some(isNaN)) { alert('모든 값을 입력하세요.'); return; }
+
+  const V = E + D;
+  const wacc = (E/V) * rE + (D/V) * rD * (1 - T);
+
+  const result = document.getElementById('wacc-result');
+  result.innerHTML = `E/V = ${(E/V*100).toFixed(1)}%, D/V = ${(D/V*100).toFixed(1)}%<br>
+    WACC = ${(E/V*100).toFixed(1)}% × ${(rE*100).toFixed(2)}% + ${(D/V*100).toFixed(1)}% × ${(rD*100).toFixed(2)}% × (1-${(T*100).toFixed(0)}%)<br>
+    = <strong>${(wacc*100).toFixed(4)}%</strong>`;
+  result.classList.add('show');
+}
+
+// Calculator: PMT
+function calcPMT() {
+  const PV = parseFloat(document.getElementById('pmt-pv').value);
+  const annualR = parseFloat(document.getElementById('pmt-r').value) / 100;
+  const years = parseFloat(document.getElementById('pmt-n').value);
+  const m = parseFloat(document.getElementById('pmt-m').value) || 12;
+
+  if ([PV, annualR, years].some(isNaN)) { alert('모든 값을 입력하세요.'); return; }
+
+  const r = annualR / m;
+  const n = years * m;
+  const pmt = PV * r / (1 - Math.pow(1 + r, -n));
+
+  const result = document.getElementById('pmt-result');
+  result.innerHTML = `월(기간)납입액 PMT = <strong>${pmt.toLocaleString('ko-KR', {maximumFractionDigits: 0})}원</strong><br>
+    (기간이자율 ${(r*100).toFixed(4)}%, 총 ${n}회 납입, 총 이자 = ${(pmt*n - PV).toLocaleString('ko-KR', {maximumFractionDigits: 0})}원)`;
+  result.classList.add('show');
+}
+
+// ============================================================
+// FLASHCARD DATA
+// ============================================================
+const VOCAB = [
+  // 재무비율
+  {cat:'ratio', ko:'유동비율',          en:'Current Ratio',               abbr:'',       desc:'유동자산/유동부채'},
+  {cat:'ratio', ko:'당좌비율',          en:'Quick Ratio',                 abbr:'',       desc:'(유동자산-재고)/유동부채'},
+  {cat:'ratio', ko:'총자산이익률',       en:'Return on Assets',            abbr:'ROA',    desc:'순이익/총자산'},
+  {cat:'ratio', ko:'자기자본이익률',     en:'Return on Equity',            abbr:'ROE',    desc:'순이익/자기자본'},
+  {cat:'ratio', ko:'주가수익비율',       en:'Price-Earnings Ratio',        abbr:'PER/P·E',desc:'주가/EPS'},
+  {cat:'ratio', ko:'주당순이익',         en:'Earnings Per Share',          abbr:'EPS',    desc:'순이익/발행주식수'},
+  {cat:'ratio', ko:'이자보상비율',       en:'Times Interest Earned',       abbr:'TIE',    desc:'EBIT/이자비용'},
+  {cat:'ratio', ko:'현금보상비율',       en:'Cash Coverage Ratio',         abbr:'',       desc:'(EBIT+감가상각)/이자비용'},
+  {cat:'ratio', ko:'자기자본승수',       en:'Equity Multiplier',           abbr:'EM',     desc:'총자산/자기자본'},
+  {cat:'ratio', ko:'총자산회전율',       en:'Asset Turnover',              abbr:'',       desc:'매출액/총자산'},
+  {cat:'ratio', ko:'순이익률',           en:'Profit Margin',               abbr:'',       desc:'순이익/매출액'},
+  {cat:'ratio', ko:'재고자산회전율',     en:'Inventory Turnover',          abbr:'',       desc:'매출원가/평균재고'},
+  {cat:'ratio', ko:'DuPont 분해',        en:'DuPont Identity',             abbr:'',       desc:'ROE = PM × AT × EM'},
+  // 시간가치
+  {cat:'tvm',   ko:'현재가치',           en:'Present Value',               abbr:'PV',     desc:'미래 현금흐름의 현재 가치'},
+  {cat:'tvm',   ko:'미래가치',           en:'Future Value',                abbr:'FV',     desc:'현재 금액의 미래 가치'},
+  {cat:'tvm',   ko:'순현재가치',         en:'Net Present Value',           abbr:'NPV',    desc:'PV(유입) - PV(유출)'},
+  {cat:'tvm',   ko:'내부수익률',         en:'Internal Rate of Return',     abbr:'IRR',    desc:'NPV=0이 되는 할인율'},
+  {cat:'tvm',   ko:'할인율',             en:'Discount Rate',               abbr:'',       desc:'미래가치를 현재가치로 환산하는 이자율'},
+  {cat:'tvm',   ko:'연금',               en:'Annuity',                     abbr:'',       desc:'일정 기간 균등한 현금흐름'},
+  {cat:'tvm',   ko:'영구연금',           en:'Perpetuity',                  abbr:'',       desc:'무한히 지속되는 연금, PV=C/r'},
+  {cat:'tvm',   ko:'명목이자율',         en:'Annual Percentage Rate',      abbr:'APR',    desc:'연간 명목 이자율'},
+  {cat:'tvm',   ko:'실효이자율',         en:'Effective Annual Rate',       abbr:'EAR',    desc:'복리 계산 후 실제 연간 이자율'},
+  {cat:'tvm',   ko:'복리',               en:'Compound Interest',           abbr:'',       desc:'이자에 이자가 붙는 방식'},
+  {cat:'tvm',   ko:'연속복리',           en:'Continuous Compounding',      abbr:'',       desc:'FV = PV × e^(rT)'},
+  {cat:'tvm',   ko:'실질이자율',         en:'Real Interest Rate',          abbr:'',       desc:'명목이자율 - 인플레이션율(근사)'},
+  {cat:'tvm',   ko:'피셔 효과',          en:'Fisher Effect',               abbr:'',       desc:'(1+명목)=(1+실질)(1+인플레이션)'},
+  // 채권
+  {cat:'bond',  ko:'액면가',             en:'Face Value / Par Value',      abbr:'F',      desc:'채권 만기 시 상환 금액'},
+  {cat:'bond',  ko:'쿠폰율',             en:'Coupon Rate',                 abbr:'',       desc:'액면가 대비 연 이자 비율'},
+  {cat:'bond',  ko:'만기수익률',         en:'Yield to Maturity',           abbr:'YTM',    desc:'채권을 만기까지 보유 시 실현 수익률'},
+  {cat:'bond',  ko:'듀레이션',           en:'Duration',                    abbr:'D',      desc:'현금흐름 가중평균 회수기간 / 이자율 민감도'},
+  {cat:'bond',  ko:'순가격',             en:'Clean Price',                 abbr:'',       desc:'경과이자를 제외한 채권 호가'},
+  {cat:'bond',  ko:'더티가격',           en:'Dirty Price / Invoice Price', abbr:'',       desc:'실제 거래가격 = 순가격 + 경과이자'},
+  {cat:'bond',  ko:'경과이자',           en:'Accrued Interest',            abbr:'',       desc:'직전 쿠폰 후 경과 기간의 이자'},
+  {cat:'bond',  ko:'전환사채',           en:'Convertible Bond',            abbr:'CB',     desc:'주식으로 전환 가능한 채권'},
+  {cat:'bond',  ko:'콜어블채권',         en:'Callable Bond',               abbr:'',       desc:'발행자가 만기 전 조기상환 가능'},
+  {cat:'bond',  ko:'변동금리채',         en:'Floating Rate Bond',          abbr:'FRB',    desc:'이자율이 시장금리에 연동'},
+  {cat:'bond',  ko:'이자전용채권',       en:'Interest-Only Bond',          abbr:'IO',     desc:'만기까지 이자만 납입, 원금은 만기 일시상환'},
+  {cat:'bond',  ko:'할인 발행',          en:'Discount Bond',               abbr:'',       desc:'YTM > 쿠폰율 → 가격 < 액면가'},
+  {cat:'bond',  ko:'할증 발행',          en:'Premium Bond',                abbr:'',       desc:'YTM < 쿠폰율 → 가격 > 액면가'},
+  // 주식
+  {cat:'stock', ko:'배당금',             en:'Dividend',                    abbr:'D',      desc:'주주에게 분배되는 이익의 일부'},
+  {cat:'stock', ko:'배당수익률',         en:'Dividend Yield',              abbr:'',       desc:'D₁/P₀'},
+  {cat:'stock', ko:'자본이득률',         en:'Capital Gains Yield',         abbr:'',       desc:'(P₁-P₀)/P₀ = g'},
+  {cat:'stock', ko:'고든 성장 모형',     en:'Gordon Growth Model',         abbr:'',       desc:'P₀ = D₁/(r-g)'},
+  {cat:'stock', ko:'요구수익률',         en:'Required Rate of Return',     abbr:'r',      desc:'투자자가 요구하는 최소 수익률'},
+  {cat:'stock', ko:'배당 성장률',        en:'Dividend Growth Rate',        abbr:'g',      desc:'매년 배당금이 증가하는 비율'},
+  // 위험/수익
+  {cat:'risk',  ko:'체계적 위험',        en:'Systematic Risk',             abbr:'',       desc:'시장 전체에 영향, 분산투자로 제거 불가'},
+  {cat:'risk',  ko:'비체계적 위험',      en:'Unsystematic Risk',           abbr:'',       desc:'개별 기업 위험, 분산투자로 제거 가능'},
+  {cat:'risk',  ko:'베타',               en:'Beta',                        abbr:'β',      desc:'Cov(ri,rM)/Var(rM)'},
+  {cat:'risk',  ko:'공분산',             en:'Covariance',                  abbr:'Cov',    desc:'두 자산 수익률의 공동 변동성'},
+  {cat:'risk',  ko:'상관계수',           en:'Correlation Coefficient',     abbr:'ρ',      desc:'Cov/(σi×σj), -1~+1'},
+  {cat:'risk',  ko:'기대수익률',         en:'Expected Return',             abbr:'E(r)',   desc:'확률 가중 평균 수익률'},
+  {cat:'risk',  ko:'위험프리미엄',       en:'Risk Premium',                abbr:'',       desc:'무위험수익률 초과 추가 수익'},
+  {cat:'risk',  ko:'시장 위험프리미엄',  en:'Market Risk Premium',         abbr:'MRP',    desc:'E(rM) - rf'},
+  {cat:'risk',  ko:'증권시장선',         en:'Security Market Line',        abbr:'SML',    desc:'E(r) = rf + β×MRP'},
+  {cat:'risk',  ko:'자본자산가격결정모형',en:'Capital Asset Pricing Model', abbr:'CAPM',   desc:'E(ri) = rf + βi×(E(rM)-rf)'},
+  {cat:'risk',  ko:'무위험수익률',       en:'Risk-Free Rate',              abbr:'rf',     desc:'국채 수익률 (T-bill)'},
+  {cat:'risk',  ko:'분산',               en:'Variance',                    abbr:'σ²',     desc:'수익률의 평균 편차 제곱'},
+  {cat:'risk',  ko:'표준편차',           en:'Standard Deviation',          abbr:'σ',      desc:'분산의 제곱근, 위험 척도'},
+  {cat:'risk',  ko:'포트폴리오',         en:'Portfolio',                   abbr:'',       desc:'여러 자산의 집합체'},
+  {cat:'risk',  ko:'분산투자',           en:'Diversification',             abbr:'',       desc:'여러 자산에 나눠 투자해 위험 감소'},
+  // WACC
+  {cat:'wacc',  ko:'가중평균자본비용',   en:'Weighted Average Cost of Capital', abbr:'WACC', desc:'(E/V)rE + (D/V)rD(1-T)'},
+  {cat:'wacc',  ko:'자기자본비용',       en:'Cost of Equity',              abbr:'rE',     desc:'CAPM 또는 Gordon으로 추정'},
+  {cat:'wacc',  ko:'부채비용',           en:'Cost of Debt',                abbr:'rD',     desc:'세전 YTM → 세후 rD(1-T)'},
+  {cat:'wacc',  ko:'세금방패',           en:'Tax Shield',                  abbr:'',       desc:'부채 이자의 세금 절감 효과'},
+  {cat:'wacc',  ko:'자본구조',           en:'Capital Structure',           abbr:'',       desc:'부채와 자기자본의 조합 비율'},
+  {cat:'wacc',  ko:'레버리지',           en:'Leverage',                    abbr:'',       desc:'부채를 활용해 수익 확대'},
+  {cat:'wacc',  ko:'법인세율',           en:'Corporate Tax Rate',          abbr:'Tc',     desc:'기업 소득에 부과되는 세율'},
+  // 현금흐름
+  {cat:'cf',    ko:'영업현금흐름',       en:'Operating Cash Flow',         abbr:'OCF',    desc:'EBIT + 감가상각 - 세금'},
+  {cat:'cf',    ko:'기업 전체 현금흐름', en:'Cash Flow From Assets',       abbr:'CFFA',   desc:'OCF - NCS - ΔNWC'},
+  {cat:'cf',    ko:'순운전자본',         en:'Net Working Capital',         abbr:'NWC',    desc:'유동자산 - 유동부채'},
+  {cat:'cf',    ko:'순자본지출',         en:'Net Capital Spending',        abbr:'NCS',    desc:'자본지출 - 감가상각'},
+  {cat:'cf',    ko:'감가상각',           en:'Depreciation',                abbr:'D',      desc:'유형자산의 가치 감소 비용'},
+  {cat:'cf',    ko:'이자및세전이익',     en:'Earnings Before Interest & Taxes', abbr:'EBIT', desc:'영업이익'},
+  {cat:'cf',    ko:'원리금균등상환',     en:'Amortizing Loan',             abbr:'',       desc:'매 기간 동일한 PMT 납입'},
+  {cat:'cf',    ko:'월납입액',           en:'Payment',                     abbr:'PMT',    desc:'PV×r / [1-(1+r)^-n]'},
+];
+
+// ---- Flashcard State ----
+let fcDeck = [], fcIdx = 0, fcFlipped = false, fcKnownSet = new Set(), fcMode = 'ko2en';
+let fcCat = 'all';
+
+function fcBuildDeck() {
+  fcDeck = fcCat === 'all' ? [...VOCAB] : VOCAB.filter(v => v.cat === fcCat);
+  fcIdx = 0; fcFlipped = false;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  fcRender();
+}
+function fcRender() {
+  if (!fcDeck.length) return;
+  const v = fcDeck[fcIdx];
+  const [frontWord, frontSub, backWord, backSub, frontLang, backLang] =
+    fcMode === 'ko2en'
+      ? [v.ko, v.cat.toUpperCase(), v.en + (v.abbr ? ` (${v.abbr})` : ''), v.desc, '한국어', 'English']
+      : [v.en + (v.abbr ? ` (${v.abbr})` : ''), v.desc, v.ko, v.cat.toUpperCase(), 'English', '한국어'];
+  document.getElementById('fc-front-word').textContent = frontWord;
+  document.getElementById('fc-front-sub').textContent  = frontSub;
+  document.getElementById('fc-back-word').textContent  = backWord;
+  document.getElementById('fc-back-sub').textContent   = backSub;
+  document.getElementById('fc-front-lang').textContent = frontLang;
+  document.getElementById('fc-back-lang').textContent  = backLang;
+  document.getElementById('fc-counter').textContent    = `${fcIdx+1} / ${fcDeck.length}`;
+  document.getElementById('fc-prev-btn').disabled = fcIdx === 0;
+  document.getElementById('fc-next-btn').disabled = fcIdx === fcDeck.length-1;
+  fcFlipped = false;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  fcUpdateProgress();
+}
+function fcFlip() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fc-inner').classList.toggle('flipped', fcFlipped);
+}
+function fcNext() { if (fcIdx < fcDeck.length-1) { fcIdx++; fcRender(); } }
+function fcPrev() { if (fcIdx > 0)               { fcIdx--; fcRender(); } }
+function fcKnow() {
+  fcKnownSet.add(fcDeck[fcIdx].ko);
+  fcUpdateProgress();
+  if (fcIdx < fcDeck.length-1) { fcIdx++; fcRender(); }
+}
+function fcSkip() {
+  fcKnownSet.delete(fcDeck[fcIdx].ko);
+  fcUpdateProgress();
+  if (fcIdx < fcDeck.length-1) { fcIdx++; fcRender(); }
+}
+function fcShuffle() {
+  for (let i = fcDeck.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIdx = 0; fcRender();
+}
+function fcSetCat(cat, btn) {
+  fcCat = cat;
+  document.querySelectorAll('.fc-cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  fcBuildDeck();
+}
+function fcToggleMode() {
+  fcMode = fcMode === 'ko2en' ? 'en2ko' : 'ko2en';
+  const btn = document.querySelector('.fc-mode-btn');
+  btn.textContent = fcMode === 'ko2en' ? '🔄 방향 전환' : '🔄 영→한 모드';
+  fcRender();
+}
+function fcUpdateProgress() {
+  const total = fcDeck.length, known = fcDeck.filter(v => fcKnownSet.has(v.ko)).length;
+  document.getElementById('fc-prog-fill').style.width = total ? (known/total*100)+'%' : '0%';
+  document.getElementById('fc-prog-text').textContent = `${known} / ${total}`;
+}
+function fcResetScore() { fcKnownSet.clear(); fcUpdateProgress(); }
+
+// ---- Vocab Table ----
+function buildVocabTable() {
+  const tbody = document.getElementById('vocab-tbody');
+  const catLabel = {ratio:'재무비율',tvm:'시간가치',bond:'채권',stock:'주식',risk:'위험/수익',wacc:'WACC',cf:'현금흐름'};
+  tbody.innerHTML = VOCAB.map(v => `<tr>
+    <td><span class="tag">${catLabel[v.cat]||v.cat}</span></td>
+    <td style="font-weight:700">${v.ko}</td>
+    <td style="color:#1e40af">${v.en}${v.abbr?` <b>(${v.abbr})</b>`:''}</td>
+    <td style="color:var(--muted);font-size:0.82rem">${v.desc}</td>
+  </tr>`).join('');
+}
+function filterVocab(q) {
+  q = q.toLowerCase();
+  const rows = document.querySelectorAll('#vocab-tbody tr');
+  rows.forEach(r => {
+    const text = r.textContent.toLowerCase();
+    r.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+// ============================================================
+// PRACTICE CALCULATOR DATA & LOGIC
+// ============================================================
+let pracType = 'all', pracScore = {correct:0,wrong:0,total:0};
+let pracCurrent = null;
+
+const PRAC_PROBLEMS = {
+  pv: [
+    () => {
+      const fv=rnd([500,1000,2000,5000,10000]), r=rnd([3,4,5,6,8,10]), n=rnd([1,2,3,4,5]);
+      const ans=(fv/Math.pow(1+r/100,n));
+      return {
+        q:`<strong>현재가치(PV) 계산</strong><br>미래가치 FV = <strong>${fv.toLocaleString()}원</strong>, 이자율 r = <strong>${r}%</strong>, 기간 n = <strong>${n}년</strong>일 때 현재가치(PV)를 구하라.`,
+        inputs:[{id:'ans',label:'현재가치 PV (원, 소수점 2자리)'}],
+        ans:[ans], tol:0.5,
+        hint:`PV = FV / (1+r)^n = ${fv} / (1+${r/100})^${n}`,
+        steps:[`PV = ${fv} / (1+${r/100})^${n}`,`= ${fv} / ${Math.pow(1+r/100,n).toFixed(6)}`,`= <strong>${ans.toFixed(2)}</strong>`]
+      };
+    }
+  ],
+  fv: [
+    () => {
+      const pv=rnd([100,500,1000,3000,5000]), r=rnd([3,5,6,8,10,12]), n=rnd([1,2,3,5,10]);
+      const ans=pv*Math.pow(1+r/100,n);
+      return {
+        q:`<strong>미래가치(FV) 계산</strong><br>현재가치 PV = <strong>${pv.toLocaleString()}만원</strong>, 연 이자율 r = <strong>${r}%</strong>, n = <strong>${n}년</strong> 후의 미래가치는?`,
+        inputs:[{id:'ans',label:'미래가치 FV (만원, 소수점 2자리)'}],
+        ans:[ans], tol:0.5,
+        hint:`FV = PV × (1+r)^n = ${pv} × (1+${r/100})^${n}`,
+        steps:[`FV = ${pv} × (1+${r/100})^${n}`,`= ${pv} × ${Math.pow(1+r/100,n).toFixed(6)}`,`= <strong>${ans.toFixed(2)}</strong>만원`]
+      };
+    }
+  ],
+  ear: [
+    () => {
+      const apr=rnd([6,8,10,12,15,18,24]), m=rnd([2,4,12]);
+      const mLabel={2:'반기',4:'분기',12:'월'};
+      const ear=(Math.pow(1+apr/100/m,m)-1)*100;
+      return {
+        q:`<strong>EAR 계산</strong><br>APR = <strong>${apr}%</strong>, ${mLabel[m]}별 복리(연 <strong>${m}회</strong>)일 때 실효이자율(EAR)은?`,
+        inputs:[{id:'ans',label:'EAR (%, 소수점 4자리)'}],
+        ans:[ear], tol:0.001,
+        hint:`EAR = (1 + APR/m)^m - 1 = (1 + ${apr/100}/${m})^${m} - 1`,
+        steps:[`EAR = (1 + ${(apr/100/m).toFixed(6)})^${m} - 1`,`= ${Math.pow(1+apr/100/m,m).toFixed(8)} - 1`,`= <strong>${ear.toFixed(4)}%</strong>`]
+      };
+    }
+  ],
+  pmt: [
+    () => {
+      const pv=rnd([1,2,3,5])*10000, rY=rnd([4,5,6,7,8]), n=rnd([3,5,10,20,30]), m=rnd([1,12]);
+      const mLabel={1:'연간',12:'월별'};
+      const r=rY/100/m, periods=n*m;
+      const pmt=pv*r/(1-Math.pow(1+r,-periods));
+      return {
+        q:`<strong>대출 납입액(PMT) 계산</strong><br>대출원금 = <strong>${pv.toLocaleString()}만원</strong>, 연 이자율 = <strong>${rY}%</strong>, 기간 = <strong>${n}년</strong> (${mLabel[m]} 상환)<br>매 기간 납입액 PMT를 구하라.`,
+        inputs:[{id:'ans',label:`PMT (만원, 소수점 2자리)`}],
+        ans:[pmt], tol:0.5,
+        hint:`기간이자율 r = ${rY}%/${m} = ${(rY/m).toFixed(4)}%, 총 기간 n = ${n}×${m} = ${periods}`,
+        steps:[`r = ${rY/100}/${m} = ${r.toFixed(8)}`,`n = ${n}×${m} = ${periods}`,`PMT = ${pv}×${r.toFixed(6)} / (1-(1+${r.toFixed(6)})^-${periods})`,`= <strong>${pmt.toFixed(2)}만원</strong>`]
+      };
+    }
+  ],
+  bond: [
+    () => {
+      const F=rnd([10000,100000]), couponPct=rnd([3,4,5,6,7,8]), ytmPct=rnd([3,4,5,6,7,8,9,10]), n=rnd([2,3,4,5]);
+      const C=F*couponPct/100, ytm=ytmPct/100;
+      let price=0;
+      for(let t=1;t<=n;t++) price+=C/Math.pow(1+ytm,t);
+      price+=F/Math.pow(1+ytm,n);
+      const rel = price<F?`할인 발행 (YTM ${ytmPct}% > 쿠폰율 ${couponPct}%)`:price>F?`할증 발행 (YTM ${ytmPct}% < 쿠폰율 ${couponPct}%)`:`액면 발행`;
+      return {
+        q:`<strong>채권 가격 계산</strong><br>액면가 F = <strong>${F.toLocaleString()}원</strong>, 쿠폰율 = <strong>${couponPct}%</strong> (연 1회), 만기 = <strong>${n}년</strong>, YTM = <strong>${ytmPct}%</strong><br>채권의 현재 가격은?`,
+        inputs:[{id:'ans',label:'채권 가격 (원, 소수점 2자리)'}],
+        ans:[price], tol:5,
+        hint:`P = Σ C/(1+YTM)^t + F/(1+YTM)^n, C = ${C.toLocaleString()}원`,
+        steps:[...Array.from({length:n},(_,i)=>`쿠폰 ${i+1}기: ${C}/(1+${ytm})^${i+1} = ${(C/Math.pow(1+ytm,i+1)).toFixed(2)}`),`원금: ${F}/(1+${ytm})^${n} = ${(F/Math.pow(1+ytm,n)).toFixed(2)}`,`합계 = <strong>${price.toFixed(2)}원</strong> (${rel})`]
+      };
+    }
+  ],
+  wacc: [
+    () => {
+      const E=rnd([40,50,60,70]), D=100-E, rE=rnd([8,10,12,14,15]), rD=rnd([4,5,6,7,8]), T=rnd([20,25,30]);
+      const wacc=(E/100*rE/100+D/100*rD/100*(1-T/100))*100;
+      return {
+        q:`<strong>WACC 계산</strong><br>자기자본 비중 E/V = <strong>${E}%</strong>, 부채 비중 D/V = <strong>${D}%</strong><br>자기자본비용 rE = <strong>${rE}%</strong>, 부채비용 rD = <strong>${rD}%</strong>, 법인세율 T = <strong>${T}%</strong><br>가중평균자본비용(WACC)을 구하라.`,
+        inputs:[{id:'ans',label:'WACC (%, 소수점 4자리)'}],
+        ans:[wacc], tol:0.001,
+        hint:`WACC = (E/V)×rE + (D/V)×rD×(1-T)`,
+        steps:[`WACC = ${E/100}×${rE}% + ${D/100}×${rD}%×(1-${T/100})`,`= ${(E/100*rE/100*100).toFixed(4)}% + ${(D/100*rD/100*(1-T/100)*100).toFixed(4)}%`,`= <strong>${wacc.toFixed(4)}%</strong>`]
+      };
+    }
+  ],
+  capm: [
+    () => {
+      const rf=rnd([1,2,3,4,5]), mrp=rnd([4,5,6,7,8]), beta=(rnd([5,6,7,8,9,10,12,15])/10);
+      const er=rf+beta*mrp;
+      return {
+        q:`<strong>CAPM 기대수익률 계산</strong><br>무위험수익률 rf = <strong>${rf}%</strong>, 시장위험프리미엄 = <strong>${mrp}%</strong>, 베타 β = <strong>${beta}</strong><br>CAPM에 의한 기대수익률 E(r)은?`,
+        inputs:[{id:'ans',label:'기대수익률 E(r) (%, 소수점 4자리)'}],
+        ans:[er], tol:0.001,
+        hint:`E(r) = rf + β × 시장위험프리미엄 = ${rf} + ${beta} × ${mrp}`,
+        steps:[`E(r) = ${rf} + ${beta} × ${mrp}`,`= ${rf} + ${(beta*mrp).toFixed(4)}`,`= <strong>${er.toFixed(4)}%</strong>`]
+      };
+    },
+    () => {
+      const covIM=+(Math.random()*0.02+0.005).toFixed(4), varM=+(Math.random()*0.02+0.01).toFixed(4);
+      const beta=+(covIM/varM).toFixed(4);
+      return {
+        q:`<strong>베타(β) 계산</strong><br>주식 i와 시장 포트폴리오의 공분산 Cov(ri, rM) = <strong>${covIM}</strong><br>시장 포트폴리오의 분산 Var(rM) = <strong>${varM}</strong><br>주식 i의 베타는?`,
+        inputs:[{id:'ans',label:'β (소수점 4자리)'}],
+        ans:[beta], tol:0.001,
+        hint:`β = Cov(ri,rM) / Var(rM)`,
+        steps:[`β = ${covIM} / ${varM}`,`= <strong>${beta.toFixed(4)}</strong>`]
+      };
+    }
+  ],
+  gordon: [
+    () => {
+      const d1=rnd([500,1000,1500,2000,3000,5000]), r=rnd([8,10,12,15]), g=rnd([2,3,4,5,6]);
+      const p=d1/(r/100-g/100);
+      return {
+        q:`<strong>Gordon 성장 모형 — 주가 계산</strong><br>내년 배당금 D₁ = <strong>${d1.toLocaleString()}원</strong>, 요구수익률 r = <strong>${r}%</strong>, 배당 성장률 g = <strong>${g}%</strong><br>현재 주가 P₀를 구하라.`,
+        inputs:[{id:'ans',label:'주가 P₀ (원, 소수점 2자리)'}],
+        ans:[p], tol:10,
+        hint:`P₀ = D₁ / (r - g) = ${d1} / (${r/100} - ${g/100})`,
+        steps:[`P₀ = ${d1} / (${r/100} - ${g/100})`,`= ${d1} / ${(r/100-g/100).toFixed(4)}`,`= <strong>${p.toFixed(2)}원</strong>`]
+      };
+    }
+  ]
+};
+
+function rnd(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+function pracSetType(t, btn) {
+  pracType = t;
+  document.querySelectorAll('.prac-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pracNew();
+}
+function pracNew() {
+  document.getElementById('prac-feedback').classList.remove('show','correct-fb','wrong-fb');
+  const types = pracType === 'all' ? Object.keys(PRAC_PROBLEMS) : [pracType];
+  const pool = [];
+  types.forEach(t => { if(PRAC_PROBLEMS[t]) pool.push(...PRAC_PROBLEMS[t]); });
+  if (!pool.length) return;
+  const gen = pool[Math.floor(Math.random()*pool.length)];
+  pracCurrent = gen();
+  document.getElementById('prac-q-text').innerHTML = pracCurrent.q;
+  const inp = document.getElementById('prac-inputs');
+  inp.innerHTML = pracCurrent.inputs.map(f =>
+    `<div class="prac-field"><label>${f.label}</label><input type="number" id="prac-inp-${f.id}" step="0.0001" placeholder="계산 후 입력"></div>`
+  ).join('');
+}
+function pracCheck() {
+  if (!pracCurrent) { pracNew(); return; }
+  const fb = document.getElementById('prac-feedback');
+  let allCorrect = true;
+  pracCurrent.inputs.forEach((f, i) => {
+    const el = document.getElementById(`prac-inp-${f.id}`);
+    const val = parseFloat(el.value);
+    const ans = pracCurrent.ans[i];
+    const tol = pracCurrent.tol || 0.01;
+    const ok  = !isNaN(val) && Math.abs(val - ans) <= tol * Math.max(1, Math.abs(ans)/100+1);
+    el.classList.toggle('correct', ok);
+    el.classList.toggle('wrong', !ok);
+    if (!ok) allCorrect = false;
+  });
+  pracScore.total++;
+  if (allCorrect) { pracScore.correct++; }
+  else            { pracScore.wrong++;   }
+  document.getElementById('prac-correct').textContent = pracScore.correct;
+  document.getElementById('prac-wrong').textContent   = pracScore.wrong;
+  document.getElementById('prac-total').textContent   = pracScore.total;
+
+  fb.className = 'prac-feedback show ' + (allCorrect ? 'correct-fb' : 'wrong-fb');
+  const steps = pracCurrent.steps.map(s=>`<li>${s}</li>`).join('');
+  fb.innerHTML = allCorrect
+    ? `<strong>✅ 정답!</strong><br><ul class="step-list">${steps}</ul>`
+    : `<strong>❌ 오답입니다. 풀이 과정:</strong><br><ul class="step-list">${steps}</ul>`;
+}
+function pracHint() {
+  if (!pracCurrent) return;
+  alert('💡 힌트:\n' + pracCurrent.hint);
+}
+function pracResetScore() {
+  pracScore = {correct:0,wrong:0,total:0};
+  document.getElementById('prac-correct').textContent = 0;
+  document.getElementById('prac-wrong').textContent   = 0;
+  document.getElementById('prac-total').textContent   = 0;
+}
+
+// Init on load
+window.addEventListener('DOMContentLoaded', () => {
+  fcBuildDeck();
+  buildVocabTable();
+  pracNew();
+});
+
+// Scroll spy for nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
